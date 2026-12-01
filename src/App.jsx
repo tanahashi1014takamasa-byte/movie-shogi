@@ -2145,15 +2145,7 @@ const [whaleHidden, setWhaleHidden] = useState(false)
 const [whaleSurfaced, setWhaleSurfaced] = useState(false)
 const [jawsProcessedAttack, setJawsProcessedAttack] = useState(null)
 
-useEffect(() => {
-  if (showRentalConfirm || rentalCompleted) return
 
-  const timer = setInterval(() => {
-    setClerkLineIndex((prev) => (prev + 1) % 7)
-  }, 5000)
-
-  return () => clearInterval(timer)
-}, [showRentalConfirm, rentalCompleted])
 
 useEffect(() => {
   if (!showBestMovies || bestMovieDetails.length > 0) return
