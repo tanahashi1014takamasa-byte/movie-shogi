@@ -6802,8 +6802,12 @@ const stackCount = squarePieces.length
           ) ? 'trap-cube' : ''}`}
         style={{
   zIndex: isUnderlay ? 1 : index + 2,
-  width: isStacked ? '70%' : undefined,
-height: isStacked ? '70%' : undefined,
+  width: displayPiece.name === 'セトカン'
+  ? '100%'
+  : isStacked ? '70%' : undefined,
+height: displayPiece.name === 'セトカン'
+  ? '100%'
+  : isStacked ? '70%' : undefined,
   objectFit: 'contain',
   position: isStacked ? 'absolute' : undefined,
 left: isStacked ? (index === 0 ? '0%' : '30%') : undefined,
