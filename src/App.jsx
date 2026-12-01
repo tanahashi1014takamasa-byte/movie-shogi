@@ -3592,6 +3592,33 @@ if (x >= 360 && x <= 392 && y === 200) {
   return
 }
 
+if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
+  if (showClerkDialogue) {
+    setClerkLineIndex(prev => (prev + 1) % 7)
+  }
+  setShowClerkDialogue(false)
+  setShowRentalConfirm(false)
+  setShowSetokanConfirm(false)
+  return
+}
+
+if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
+  if (rentalCart.length > 0) {
+    setShowRentalConfirm(true)
+  } else if (playerCount === 2) {
+    setClerkTalkCount(prev => {
+      const next = prev + 1
+      if (next === 10) {
+        setShowSetokanConfirm(true)
+      }
+      return next
+    })
+    setShowClerkDialogue(true)
+  } else {
+    setShowClerkDialogue(true)
+  }
+}
+
 if (x === 904 && y === 168) {
   setShowHamukappaDialogue(true)
   return
@@ -3631,32 +3658,7 @@ if (x >= 616 && x <= 904 && y >= 488 && y <= 488) {
   setShowFunnyGame(true)
 }
 
-if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
-  if (showClerkDialogue) {
-    setClerkLineIndex(prev => (prev + 1) % 7)
-  }
-  setShowClerkDialogue(false)
-  setShowRentalConfirm(false)
-  setShowSetokanConfirm(false)
-  return
-}
 
-if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
-  if (rentalCart.length > 0) {
-    setShowRentalConfirm(true)
-  } else if (playerCount === 2) {
-    setClerkTalkCount(prev => {
-      const next = prev + 1
-      if (next === 10) {
-        setShowSetokanConfirm(true)
-      }
-      return next
-    })
-    setShowClerkDialogue(true)
-  } else {
-    setShowClerkDialogue(true)
-  }
-}
 
 if (x >= 296 && x <= 328 && y >= 200 && y <= 200) {
   setShowDNote(true)
