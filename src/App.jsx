@@ -3597,14 +3597,16 @@ if (x >= 616 && x <= 904 && y >= 488 && y <= 488) {
   setShowFunnyGame(true)
 }
 
-if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
-  if (showClerkDialogue || showRentalConfirm) {
-    setShowClerkDialogue(false)
-    setShowRentalConfirm(false)
-  } else if (rentalCart.length > 0) {
+if (showClerkDialogue || showRentalConfirm) {
+  if (showClerkDialogue) {
+    setClerkLineIndex(prev => (prev + 1) % 7)
+  }
+  setShowClerkDialogue(false)
+  setShowRentalConfirm(false)
+} else if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
+  if (rentalCart.length > 0) {
     setShowRentalConfirm(true)
   } else {
-    setClerkLineIndex(Math.floor(Math.random() * 7))
     setShowClerkDialogue(true)
   }
 }
