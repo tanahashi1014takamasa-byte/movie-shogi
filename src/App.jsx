@@ -3501,7 +3501,18 @@ height: '120px',
     </div>
     
         )}
-
+<div style={{
+  position: 'absolute',
+  top: '10px',
+  left: '10px',
+  zIndex: 9999,
+  color: 'yellow',
+  background: 'black',
+  padding: '5px',
+  fontSize: '16px',
+}}>
+  X:{playerPosition.x} Y:{playerPosition.y}
+</div>
     <div className="shop-controls">
   <div className="shop-dpad">
     
