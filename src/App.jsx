@@ -3614,21 +3614,9 @@ if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
 }
 
 if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
-  if (rentalCart.length > 0) {
-    setShowRentalConfirm(true)
-  } else if (playerCount === 2) {
-    setClerkTalkCount(prev => {
-      const next = prev + 1
-      if (next === 10) {
-        setShowSetokanConfirm(true)
-      }
-      return next
-    })
-    setShowClerkDialogue(true)
-  } else {
-    setShowClerkDialogue(true)
-  }
-    return
+  alert('店員の判定に入りました')
+  setShowClerkDialogue(true)
+  return
 }
 
 if (x === 904 && y === 168) {
