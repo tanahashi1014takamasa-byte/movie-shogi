@@ -3693,7 +3693,7 @@ if (x >= 1160 && x <= 1448 && y === 744) {
   <button
 className="shop-button button-b"
 onClick={() => {
-  if (showClerkDialogue && playerCount === 2) {
+  if (showClerkDialogue) {
     const next = clerkBCount + 1
     setClerkBCount(next)
 
