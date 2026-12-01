@@ -881,6 +881,7 @@ if (
   const [showTrex, setShowTrex] = useState(false)
   const [trexPosition, setTrexPosition] = useState(null)
   const [clerkTalkCount, setClerkTalkCount] = useState(0)
+  const [clerkBCount, setClerkBCount] = useState(0)
   const [showSetokanConfirm, setShowSetokanConfirm] = useState(false)
   const jawsFinRef = useRef(null)
   const jawsAttackLockRef = useRef(false)
@@ -3690,21 +3691,30 @@ if (x >= 1160 && x <= 1448 && y === 744) {
   A
 </button>
   <button
-  className="shop-button button-b"
-  onClick={() => {
-    setShopCommand(prev => {
-      const next = [...prev, 'B'].slice(-5)
-      console.log(next)
-      if (
-        next.join(',') === 'up,down,B,B,B'
-      ) {
-        setShowRentalList(true)
-        return []
-      }
+className="shop-button button-b"
+onClick={() => {
+  if (showClerkDialogue && playerCount === 2) {
+    const next = clerkBCount + 1
+    setClerkBCount(next)
 
-      return next
-    })
-  }}
+    if (next === 10) {
+      setShowClerkDialogue(false)
+      setTimeout(() => setShowSetokanConfirm(true), 50)
+    }
+    return
+  }
+
+  setShopCommand(prev => {
+    const next = [...prev, 'B'].slice(-5)
+
+    if (next.join(',') === 'up,down,B,B,B') {
+      setShowRentalList(true)
+      return []
+    }
+
+    return next
+  })
+}}
 >
   B
 </button>
