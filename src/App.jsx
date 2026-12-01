@@ -3617,6 +3617,7 @@ if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
   } else {
     setShowClerkDialogue(true)
   }
+    return
 }
 
 if (x === 904 && y === 168) {
