@@ -3619,6 +3619,7 @@ if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
   if (showClerkDialogue) {
     setClerkLineIndex(prev => (prev + 1) % 7)
   }
+  setClerkBCount(0)
   setShowClerkDialogue(false)
   setShowRentalConfirm(false)
   setShowSetokanConfirm(false)
