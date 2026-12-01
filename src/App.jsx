@@ -3638,7 +3638,10 @@ if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
   setShowClerkDialogue(false)
   setShowRentalConfirm(false)
   setShowSetokanConfirm(false)
-} else if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
+  return
+}
+
+if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
   if (rentalCart.length > 0) {
     setShowRentalConfirm(true)
   } else if (playerCount === 2) {
