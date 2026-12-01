@@ -2138,6 +2138,7 @@ const [rentedMovies, setRentedMovies] = useState([])
 const [showRentalConfirm, setShowRentalConfirm] = useState(false)
 const [rentalCompleted, setRentalCompleted] = useState(false)
 const [clerkLineIndex, setClerkLineIndex] = useState(0)
+const [showClerkDialogue, setShowClerkDialogue] = useState(false)
 const [showBestMovies, setShowBestMovies] = useState(false)
 const [bestMovieDetails, setBestMovieDetails] = useState([])
 const [whaleHidden, setWhaleHidden] = useState(false)
@@ -3354,6 +3355,7 @@ height: '120px',
   </div>
 )}
 
+{(showClerkDialogue || showRentalConfirm || rentalCompleted) && (
     <div
       style={{
         position: 'absolute',
@@ -3464,6 +3466,7 @@ height: '120px',
       />
     </div>
     
+        )}
 
     <div className="shop-controls">
   <div className="shop-dpad">
@@ -3596,7 +3599,11 @@ if (x >= 616 && x <= 904 && y >= 488 && y <= 488) {
 
 if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
   if (rentalCart.length > 0) {
+    setShowClerkDialogue(false)
     setShowRentalConfirm(true)
+  } else {
+    setClerkLineIndex(Math.floor(Math.random() * 7))
+    setShowClerkDialogue(true)
   }
 }
 
