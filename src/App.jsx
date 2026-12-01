@@ -3617,15 +3617,14 @@ if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
   if (rentalCart.length > 0) {
     setTimeout(() => setShowRentalConfirm(true), 50)
   } else if (playerCount === 2) {
-    setClerkTalkCount(prev => {
-      const next = prev + 1
-      if (next === 10) {
-        setTimeout(() => setShowSetokanConfirm(true), 50)
-      } else {
-        setTimeout(() => setShowClerkDialogue(true), 50)
-      }
-      return next
-    })
+    const next = clerkTalkCount + 1
+    setClerkTalkCount(next)
+
+    if (next === 10) {
+      setTimeout(() => setShowSetokanConfirm(true), 50)
+    } else {
+      setTimeout(() => setShowClerkDialogue(true), 50)
+    }
   } else {
     setTimeout(() => setShowClerkDialogue(true), 50)
   }
