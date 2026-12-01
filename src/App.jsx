@@ -3381,7 +3381,6 @@ height: '120px',
         }}
       >
         {showSetokanConfirm ? (
-  <>
 <>
   <div>最強ヒロイン 瀬戸環奈 ベストコレクションをレンタルしますか？</div>
 
@@ -3398,6 +3397,18 @@ height: '120px',
         setShowSetokanConfirm(false)
         setRentalCompleted(true)
       }}
+      style={{
+        width: '68px',
+        padding: '9px 0',
+        background: '#245b35',
+        color: 'white',
+        border: '2px solid #142f1d',
+        borderRadius: '4px',
+        fontSize: '16px',
+        fontWeight: 'bold',
+        cursor: 'pointer',
+        boxShadow: '2px 2px 0 #142f1d',
+      }}
     >
       はい
     </button>
@@ -3406,12 +3417,23 @@ height: '120px',
       onClick={() => {
         setShowSetokanConfirm(false)
       }}
+      style={{
+        width: '68px',
+        padding: '9px 0',
+        background: '#555',
+        color: 'white',
+        border: '2px solid #222',
+        borderRadius: '4px',
+        fontSize: '16px',
+        fontWeight: 'bold',
+        cursor: 'pointer',
+        boxShadow: '2px 2px 0 #222',
+      }}
     >
       いいえ
     </button>
   </div>
 </>
-  </>
 ) : showRentalConfirm ? (
   <>
     <div>{`${rentalCart.join('、')}をレンタルしますか？`}</div>
@@ -3502,18 +3524,7 @@ height: '120px',
     </div>
     
         )}
-<div style={{
-  position: 'absolute',
-  top: '10px',
-  left: '10px',
-  zIndex: 9999,
-  color: 'yellow',
-  background: 'black',
-  padding: '5px',
-  fontSize: '16px',
-}}>
-  X:{playerPosition.x} Y:{playerPosition.y}
-</div>
+
     <div className="shop-controls">
   <div className="shop-dpad">
     
