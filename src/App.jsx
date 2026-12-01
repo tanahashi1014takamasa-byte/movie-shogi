@@ -3614,9 +3614,21 @@ if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
 }
 
 if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
-  setTimeout(() => {
-    setShowClerkDialogue(true)
-  }, 50)
+  if (rentalCart.length > 0) {
+    setTimeout(() => setShowRentalConfirm(true), 50)
+  } else if (playerCount === 2) {
+    setClerkTalkCount(prev => {
+      const next = prev + 1
+      if (next === 10) {
+        setTimeout(() => setShowSetokanConfirm(true), 50)
+      } else {
+        setTimeout(() => setShowClerkDialogue(true), 50)
+      }
+      return next
+    })
+  } else {
+    setTimeout(() => setShowClerkDialogue(true), 50)
+  }
   return
 }
 
