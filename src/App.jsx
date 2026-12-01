@@ -3290,8 +3290,8 @@ height: '120px',
   <div
     style={{
       position: 'fixed',
-      bottom: '5px',
-      left: '0px',
+      top: '20px',
+      right: '20px',
       transform: 'none',
       zIndex: 99999,
       display: 'flex',
