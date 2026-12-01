@@ -11,6 +11,7 @@ import zodiac from './assets/ゾディアック.png'
 import weaponHuman from './assets/武器人間.png'
 import titanic from './assets/タイタニック.png'
 import kokuhou from './assets/国宝.png'
+import setokan from './assets/セトカン.png'
 import yoshizawa from './assets/吉沢亮.png'
 import ryusei from './assets/横浜流星.png'
 import warGame from './assets/ウォーゲーム.png'
@@ -241,19 +242,23 @@ const getGuideMoves = (pieceName) => {
     )
   }
 
-  if (pieceName === '国宝' || pieceName === 'サイコ・ゴアマン') {
-    const directions = [
-      [-1, -1], [-1, 0], [-1, 1],
-      [0, -1], [0, 1],
-      [1, -1], [1, 0], [1, 1]
-    ]
+  if (
+  pieceName === '国宝' ||
+  pieceName === 'サイコ・ゴアマン' ||
+  pieceName === 'セトカン'
+) {
+  const directions = [
+    [-1, -1], [-1, 0], [-1, 1],
+    [0, -1], [0, 1],
+    [1, -1], [1, 0], [1, 1]
+  ]
 
-    directions.forEach(([dr, dc]) => {
-      for (let i = 1; i <= 2; i++) {
-        moves.push([dr * i, dc * i])
-      }
-    })
-  }
+  directions.forEach(([dr, dc]) => {
+    for (let i = 1; i <= 2; i++) {
+      moves.push([dr * i, dc * i])
+    }
+  })
+}
 
  if (pieceName === 'ミミ') {
   moves.push(
@@ -875,6 +880,8 @@ if (
   const [stageTapCount, setStageTapCount] = useState(0)
   const [showTrex, setShowTrex] = useState(false)
   const [trexPosition, setTrexPosition] = useState(null)
+  const [clerkTalkCount, setClerkTalkCount] = useState(0)
+  const [showSetokanConfirm, setShowSetokanConfirm] = useState(false)
   const jawsFinRef = useRef(null)
   const jawsAttackLockRef = useRef(false)
   const [jawsBlood, setJawsBlood] = useState([])
@@ -2269,6 +2276,9 @@ const createRentalHand = () => [
     : []),
     ...(rentedMovies.includes('バックルームズ')
   ? [{ name: 'バックルームズ', image: backrooms }]
+  : []),
+...(rentedMovies.includes('セトカン')
+  ? [{ name: 'セトカン', image: setokan }]
   : [])
 ]
 
@@ -3347,7 +3357,7 @@ height: '120px',
   </div>
 )}
 
-{(showClerkDialogue || showRentalConfirm || rentalCompleted) && (
+{(showClerkDialogue || showRentalConfirm || showSetokanConfirm || rentalCompleted) && (
     <div
       style={{
         position: 'absolute',
@@ -3369,7 +3379,39 @@ height: '120px',
           color: 'white',
         }}
       >
-        {showRentalConfirm ? (
+        {showSetokanConfirm ? (
+  <>
+<>
+  <div>最強ヒロイン 瀬戸環奈 ベストコレクションをレンタルしますか？</div>
+
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '12px',
+    marginTop: '16px',
+  }}>
+    <button
+      onClick={() => {
+        new Audio(rentalCompleteSound).play()
+        setRentedMovies(prev => [...prev, 'セトカン'])
+        setShowSetokanConfirm(false)
+        setRentalCompleted(true)
+      }}
+    >
+      はい
+    </button>
+
+    <button
+      onClick={() => {
+        setShowSetokanConfirm(false)
+      }}
+    >
+      いいえ
+    </button>
+  </div>
+</>
+  </>
+) : showRentalConfirm ? (
   <>
     <div>{`${rentalCart.join('、')}をレンタルしますか？`}</div>
 
@@ -3589,7 +3631,7 @@ if (x >= 616 && x <= 904 && y >= 488 && y <= 488) {
   setShowFunnyGame(true)
 }
 
-if (showClerkDialogue || showRentalConfirm) {
+if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
   if (showClerkDialogue) {
     setClerkLineIndex(prev => (prev + 1) % 7)
   }
@@ -3598,6 +3640,15 @@ if (showClerkDialogue || showRentalConfirm) {
 } else if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
   if (rentalCart.length > 0) {
     setShowRentalConfirm(true)
+  } else if (playerCount === 2) {
+    setClerkTalkCount(prev => {
+      const next = prev + 1
+      if (next === 10) {
+        setShowSetokanConfirm(true)
+      }
+      return next
+    })
+    setShowClerkDialogue(true)
   } else {
     setShowClerkDialogue(true)
   }
