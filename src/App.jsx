@@ -1203,6 +1203,45 @@ if (piece.name === 'ミッドサマー') {
     return moves
   }
 
+  if (piece.name === 'セトカン') {
+  const directions = [
+    [-1, 0], [1, 0], [0, -1], [0, 1],
+    [-1, -1], [-1, 1], [1, -1], [1, 1],
+  ]
+
+  const moves = []
+
+  for (const [dr, dc] of directions) {
+    let row = piece.row + dr
+    let col = piece.col + dc
+
+    while (row >= 0 && row < 9 && col >= 0 && col < 9) {
+      const target = pieces.find(
+        (p) =>
+          p.row === row &&
+          p.col === col &&
+          !(p.name === '白鯨' && p.whaleHidden)
+      )
+
+      if (target) {
+        if (
+          (target.side ?? 'player') !==
+          (piece.side ?? 'player')
+        ) {
+          moves.push({ row, col })
+        }
+        break
+      }
+
+      moves.push({ row, col })
+      row += dr
+      col += dc
+    }
+  }
+
+  return moves
+}
+
   if (piece.name === 'サイコ・ゴアマン') {
   const directions = [
     [-1, 0],
