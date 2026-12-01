@@ -3614,8 +3614,9 @@ if (showClerkDialogue || showRentalConfirm || showSetokanConfirm) {
 }
 
 if (x >= 680 && x <= 750 && y >= 140 && y <= 200) {
-  alert('店員の判定に入りました')
-  setShowClerkDialogue(true)
+  setTimeout(() => {
+    setShowClerkDialogue(true)
+  }, 50)
   return
 }
 
