@@ -3297,7 +3297,7 @@ height: '120px',
 <div
   style={{
     position: 'absolute',
-    left: '1290px',
+    left: '1240px',
     top: '145px',
     width: '100px',
     height: '160px',
