@@ -3297,7 +3297,7 @@ height: '120px',
 <div
   style={{
     position: 'absolute',
-    left: '1240px',
+    left: '1320px',
     top: '145px',
     width: '100px',
     height: '160px',
@@ -3749,7 +3749,15 @@ if (x === 904 && y === 168) {
   return
 }
 
-  if (
+if (
+  x >= 1200 && x <= 1350 &&
+  y >= 120 && y <= 240
+) {
+  setShowMegaphoneDialogue(true)
+  return
+}
+
+if (
   y >= 140 && y <= 190 &&
   (
     (x >= 168 && x <= 232) ||
