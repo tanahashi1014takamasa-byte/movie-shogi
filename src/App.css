@@ -198,13 +198,13 @@ body {
 }
 
 .menu-gif-background img:nth-child(1) {
-  top: 50%;
+  top: 48%;
   left: 0;
-  width: 140px;
+  width: 1350px;
 }
 
 .menu-gif-background img:nth-child(2) {
-  top: 55%;
+  top: 57%;
   right: -20px;
   width: 120px;
 }
@@ -216,9 +216,9 @@ body {
 }
 
 .menu-gif-background img:nth-child(4) {
-  top: 35%;
+  top: 37%;
   left: 0;
-  width: 150px;
+  width: 155px;
 }
 
 .menu-gif-background img:nth-child(5) {
