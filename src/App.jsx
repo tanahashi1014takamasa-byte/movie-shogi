@@ -86,7 +86,7 @@ import hamukappa from './assets/ハムカッパ.png'
 
 import shark2 from './assets/shark_2.gif'
 import blood from './assets/blood.png'
-import megaphoneGirl from './T.png'
+import megaphoneGirl from './assets/T.png'
 
 import squidDarumaVideo from './assets/だるまさんがころんだ.mp4'
 
