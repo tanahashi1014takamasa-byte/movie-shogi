@@ -86,6 +86,7 @@ import hamukappa from './assets/ハムカッパ.png'
 
 import shark2 from './assets/shark_2.gif'
 import blood from './assets/blood.png'
+import megaphoneGirl from './T.png'
 
 import squidDarumaVideo from './assets/だるまさんがころんだ.mp4'
 
@@ -3292,7 +3293,27 @@ height: '120px',
   />
 </div>
 
-
+<div
+  style={{
+    position: 'absolute',
+    left: '1290px',
+    top: '145px',
+    width: '100px',
+    height: '160px',
+    zIndex: 5,
+  }}
+>
+  <img
+    src={megaphoneGirl}
+    alt="メガホンのキャラクター"
+    style={{
+      width: '100%',
+      height: '100%',
+      objectFit: 'contain',
+      imageRendering: 'pixelated',
+    }}
+  />
+</div>
 
     </div>
 {showNpcDialogue && (
