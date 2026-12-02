@@ -198,8 +198,9 @@ body {
 }
 
 .menu-gif-background img:nth-child(1) {
-  top: 50%;
+  top: 46%;
   left: 0;
+  width: 140px;
 }
 
 .menu-gif-background img:nth-child(2) {
@@ -221,7 +222,7 @@ body {
 }
 
 .menu-gif-background img:nth-child(5) {
-  top: 77%;
+  top: 75%;
   right: 0;
   width: 100px;
 }
