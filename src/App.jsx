@@ -87,7 +87,7 @@ import hamukappa from './assets/ハムカッパ.png'
 import shark2 from './assets/shark_2.gif'
 import blood from './assets/blood.png'
 import megaphoneGirl from './assets/T.png'
-
+import megaphoneGirlFace from './assets/T_2.png'
 import squidDarumaVideo from './assets/だるまさんがころんだ.mp4'
 
 import jaws from './assets/jaws.png'
@@ -1984,6 +1984,7 @@ const [showBugonia, setShowBugonia] = useState(false)
 const [showBackrooms, setShowBackrooms] = useState(false)
 const [showNpcDialogue, setShowNpcDialogue] = useState(false)
 const [showHamukappaDialogue, setShowHamukappaDialogue] = useState(false)
+const [showMegaphoneDialogue, setShowMegaphoneDialogue] = useState(false)
 const [showStageSelect, setShowStageSelect] = useState(false)
 const [selectedStage, setSelectedStage] = useState('normal')
 const [activeSharkAttack, setActiveSharkAttack] = useState(null)
@@ -3418,6 +3419,51 @@ height: '120px',
   </div>
 )}
 
+{showMegaphoneDialogue && (
+  <div
+    style={{
+      position: 'fixed',
+      top: '20px',
+      right: '20px',
+      transform: 'none',
+      zIndex: 99999,
+      display: 'flex',
+      alignItems: 'center',
+      gap: '12px',
+      background: 'black',
+      color: 'white',
+      border: '2px solid white',
+      borderRadius: '6px',
+      padding: '5px 9px',
+      minWidth: '240px',
+      maxWidth: '90vw',
+      fontSize: '13px',
+      fontWeight: 'bold',
+    }}
+  >
+    <div
+      style={{
+        width: '64px',
+        height: '64px',
+        flexShrink: 0,
+      }}
+    >
+      <img
+        src={megaphoneGirlFace}
+        alt="メガホンのキャラクター"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+        }}
+      />
+    </div>
+    <div>
+      ここにセリフを入れます
+    </div>
+  </div>
+)}
+
 {(showClerkDialogue || showRentalConfirm || showSetokanConfirm || rentalCompleted) && (
     <div
       style={{
@@ -3670,6 +3716,11 @@ if (showHamukappaDialogue) {
   return
 }
 
+if (showMegaphoneDialogue) {
+  setShowMegaphoneDialogue(false)
+  return
+}
+
 if (x >= 360 && x <= 392 && y === 200) {
   setShowNpcDialogue(true)
   return
@@ -3707,6 +3758,14 @@ if (x === 904 && y === 168) {
 ) {
   setScreen('opening')
   return
+
+  if (
+  x >= 1200 && x <= 1350 &&
+  y >= 120 && y <= 240
+) {
+  setShowMegaphoneDialogue(true)
+  return
+}
 
   
 
