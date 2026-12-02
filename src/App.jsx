@@ -3301,7 +3301,7 @@ height: '120px',
     top: '145px',
     width: '100px',
     height: '160px',
-    zIndex: 5,
+    zIndex: 2
   }}
 >
   <img
