@@ -161,7 +161,7 @@ body {
 }
 
 .menu-buttons img:last-child {
-  width: 110px !important;
+  width: 250px !important;
   position: absolute;
   top: 33%;
   right: -10px;
