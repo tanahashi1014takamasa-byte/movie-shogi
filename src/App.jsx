@@ -3458,8 +3458,6 @@ height: '120px',
         }}
       />
     </div>
-  ```jsx
-```jsx
 <div className="math-question">
 
   <h3>第1問（複素解析・留数定理）</h3>
@@ -3485,8 +3483,6 @@ height: '120px',
   <p>ただし、積分定数を b とする。</p>
 
 </div>
-```
-```
 
   </div>
 )}
