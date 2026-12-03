@@ -3461,25 +3461,15 @@ height: '120px',
 <div className="math-question">
 
   <h3>第1問（複素解析・留数定理）</h3>
-
   <p>次の複素積分を求めよ。</p>
-
-  <p>
-    {'\\displaystyle \\oint_{|z|=1}\\frac{10}{z}\\,dz'}
-  </p>
-
+  <p>∮₍|z|＝1₎ 10/z dz</p>
   <p>ただし、積分経路は反時計回りとする。</p>
 
   <hr />
 
   <h3>第2問（微分方程式）</h3>
-
   <p>次の微分方程式の一般解を求めよ。</p>
-
-  <p>
-    {'\\displaystyle \\frac{dy}{dx}=\\frac{y}{x}'}
-  </p>
-
+  <p>dy/dx ＝ y/x</p>
   <p>ただし、積分定数を b とする。</p>
 
 </div>
