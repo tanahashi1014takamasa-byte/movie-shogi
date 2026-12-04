@@ -3885,6 +3885,37 @@ onClick={() => {
 }}>
   VIDEO RENTAL
 </h2>
+
+<button
+  onClick={() => {
+    setRentalCart([
+      '白鯨',
+      'ミッドサマー',
+      'ファニーゲーム',
+      'イカゲーム',
+      'デスノート',
+      '嘘喰い',
+      '関心領域',
+      'エスター',
+      'ブゴニア',
+      'バックルームズ',
+    ])
+  }}
+  style={{
+    display: 'block',
+    margin: '0 auto 15px',
+    padding: '10px 30px',
+    background: '#a77b3b',
+    color: 'white',
+    border: '2px solid #f5d58a',
+    fontSize: '18px',
+    letterSpacing: '2px',
+    cursor: 'pointer',
+  }}
+>
+  ALL SELECT
+</button>
+
    {['白鯨', 'ミッドサマー', 'ファニーゲーム', 'イカゲーム', 'デスノート', '嘘喰い', '関心領域', 'エスター', 'ブゴニア', 'バックルームズ'].map(movie => (
 <div
   key={movie}
