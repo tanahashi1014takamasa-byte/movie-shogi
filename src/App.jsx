@@ -3460,7 +3460,7 @@ height: '120px',
     </div>
 <div className="math-question">
 
-  <h3>幻覚だ。銃を捨てろ。</h3>
+  <h3>藤井風に勝ちたい…</h3>
  
 
 </div>
