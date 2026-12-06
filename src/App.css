@@ -572,11 +572,11 @@ background-position: center;
 }
 
 .turn-choice:last-child {
-  margin-top: 0;
+  margin-top: 50px;
 }
 
 .turn-choice:first-child {
-  margin-top: 0;
+  margin-top: 20px;
 }
 
 .cpu-turn-select {
