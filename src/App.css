@@ -573,7 +573,7 @@ background-position: center;
 }
 
 .turn-choice:first-child {
-  transform: translateY(-80px);
+  transform: translateY(-70px);
 }
 
 .turn-choice:last-child {
