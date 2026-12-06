@@ -96,6 +96,7 @@ import cpuBattle from './assets/CPU対戦.png'
 
 function App() {
   const [screen, setScreen] = useState('opening')
+  const [cpuLevel, setCpuLevel] = useState('EASY')
   const [guidePieceIndex, setGuidePieceIndex] = useState(0)
 
   const [playerPosition, setPlayerPosition] = useState({ x: 200, y: 200 })
@@ -527,13 +528,15 @@ const evaluatedCaptureMoves = captureMoves.filter(({ piece, move }) =>
 )
 
 const cpuMove =
-  evaluatedTitanMoves.length > 0
-    ? evaluatedTitanMoves[Math.floor(Math.random() * evaluatedTitanMoves.length)]
-    : evaluatedWhaleMoves.length > 0
-      ? evaluatedWhaleMoves[Math.floor(Math.random() * evaluatedWhaleMoves.length)]
-      : evaluatedCaptureMoves.length > 0
-        ? evaluatedCaptureMoves[Math.floor(Math.random() * evaluatedCaptureMoves.length)]
-        : evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
+  cpuLevel === 'EASY'
+    ? evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
+    : evaluatedTitanMoves.length > 0
+      ? evaluatedTitanMoves[Math.floor(Math.random() * evaluatedTitanMoves.length)]
+      : evaluatedWhaleMoves.length > 0
+        ? evaluatedWhaleMoves[Math.floor(Math.random() * evaluatedWhaleMoves.length)]
+        : evaluatedCaptureMoves.length > 0
+          ? evaluatedCaptureMoves[Math.floor(Math.random() * evaluatedCaptureMoves.length)]
+          : evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
 
 const timer = setTimeout(() => {
 
@@ -5584,11 +5587,10 @@ deloreanAudio.play().then(() => {
 )}
 
 {screen === 'cpu-level' && (
-  <div className="cpu-level">
-    <div>EASY</div>
-    <div>NORMAL</div>
-    <div>HARD</div>
-  </div>
+<div onClick={() => {
+  setCpuLevel('EASY')
+  setScreen('turn-select')
+}}>EASY</div>
 )}
 
 {screen === 'turn-select' && (
