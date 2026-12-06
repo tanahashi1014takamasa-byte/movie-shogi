@@ -439,7 +439,33 @@ const dangerousMoves = moves.filter(({ piece, move }) =>
   })
 )
 
+const threatenedCpuPieces = cpuPieces.filter((piece) =>
+  pieces.some((enemy) => {
+    if (
+      (enemy.side ?? 'player') === (piece.side ?? 'player') ||
+      enemy.name === 'ファニーゲーム' ||
+      (enemy.name === '白鯨' && enemy.whaleHidden)
+    ) {
+      return false
+    }
 
+    return getLegalMoves(enemy, pieces).some(
+      (enemyMove) =>
+        enemyMove.row === piece.row &&
+        enemyMove.col === piece.col
+    )
+  })
+)
+
+const escapeMoves = safeMoves.filter(({ piece, move }) =>
+  threatenedCpuPieces.includes(piece) &&
+  !dangerousMoves.some(
+    (danger) =>
+      danger.piece === piece &&
+      danger.move.row === move.row &&
+      danger.move.col === move.col
+  )
+)
 
 if (safeMoves.length === 0) {
   if (turn === 'funnyGame') {
