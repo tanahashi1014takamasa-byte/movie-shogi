@@ -20,7 +20,7 @@ import logo from './assets/ロゴ.png'
 import menu1 from './assets/menu_1.png'
 import menu2 from './assets/menu_2.png'
 import menu3 from './assets/menu_3.png'
-import menu4 from './assets/menu_4.png'
+import menu4 from './assets/menu_4.gif'
 import m1 from './assets/m_1.gif'
 import m2 from './assets/m_2.gif'
 import m3 from './assets/m_3.gif'
@@ -5586,7 +5586,7 @@ deloreanAudio.play().then(() => {
 
 
 {screen === 'turn-select' && (
-  <div className="turn-select cpu-turn-select">
+  <div className="turn-select">
     <div className="turn-choice" onClick={() => {
       setPieces(initialPiecesRef.current)
 setPlayerHand([
@@ -5673,6 +5673,8 @@ setPlayerSide('player')
 </div>
   </div>
 )}
+
+
 
     {screen === 'game' && !onlineScreen && (
       <div className="game">
