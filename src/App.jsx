@@ -3129,7 +3129,7 @@ return () => clearTimeout(timer)
 
 
  <div className="menu-buttons">
-  <img src={menu1} alt="メニュー1" style={{ width: '180px', height: 'auto' }} onClick={() => setScreen('turn-select')} />
+  <img src={menu1} alt="メニュー1" style={{ width: '180px', height: 'auto' }} onClick={() => setScreen('cpu-level')} />
   <img src={menu2} alt="メニュー2" style={{ width: '180px', height: 'auto' }} onClick={() => {
     setOnlineScreen(true)
     setScreen('online')
@@ -5583,7 +5583,13 @@ deloreanAudio.play().then(() => {
   </div>
 )}
 
-
+{screen === 'cpu-level' && (
+  <div className="cpu-level">
+    <div>EASY</div>
+    <div>NORMAL</div>
+    <div>HARD</div>
+  </div>
+)}
 
 {screen === 'turn-select' && (
   <div className="turn-select cpu-turn-select">
