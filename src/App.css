@@ -969,3 +969,25 @@ background-position: center;
   width: 250px !important;
   height: auto !important;
 }
+
+.cpu-level {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+  z-index: 1000;
+}
+
+.cpu-level > div {
+  color: #f5d58a;
+  border: 2px solid #f5d58a;
+  background: transparent;
+  font-size: 18px;
+  letter-spacing: 2px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
