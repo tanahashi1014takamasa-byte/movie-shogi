@@ -580,12 +580,7 @@ background-position: center;
 }
 
 .cpu-turn-select {
-  gap: 30px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-image: none;
-  background-color: #000;
+  gap: 300px;
 }
 
 .warp-zone {
@@ -974,9 +969,4 @@ background-position: center;
 .opening > img[alt="メニュー4"] {
   width: 250px !important;
   height: auto !important;
-}
-
-.cpu-turn-select .turn-choice:first-child,
-.cpu-turn-select .turn-choice:last-child {
-  margin-top: 0;
 }

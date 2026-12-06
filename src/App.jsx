@@ -892,7 +892,6 @@ if (
   const [jawsOpponentTrapCell, setJawsOpponentTrapCell] = useState([])
   const [jawsStartTime, setJawsStartTime] = useState(null)
   const [jawsAnimationDelay, setJawsAnimationDelay] = useState('0s')
-  const [cpuLevel, setCpuLevel] = useState('EASY')
   const [spiderWebTraps, setSpiderWebTraps] = useState({
   player: [],
   opponent: [],
@@ -5630,7 +5629,7 @@ setPlayerSide('player')
   setOpponentTrapCube(Math.floor(Math.random() * 9))
   setTurn('player')
   setRoomId(null)
-  setScreen('cpu-level')
+  setScreen('game')
     if (selectedStage === 'バック・トゥ・ザ・フューチャー') {
     playBackToTheFutureMusic()
   }
@@ -5668,37 +5667,14 @@ setPlayerSide('player')
   setTrapCube(Math.floor(Math.random() * 9))
   setOpponentTrapCube(Math.floor(Math.random() * 9))
   setTurn('opponent')
-  setScreen('cpu-level')
+  setScreen('game')
 }}>
     SECOND PLAYER
 </div>
   </div>
 )}
 
-{screen === 'cpu-level' && (
-  <div className="turn-select cpu-turn-select">
-    <div className="turn-choice" onClick={() => {
-      setCpuLevel('EASY')
-      setScreen('game')
-    }}>
-      EASY
-    </div>
 
-    <div className="turn-choice" onClick={() => {
-      setCpuLevel('NORMAL')
-      setScreen('game')
-    }}>
-      NORMAL
-    </div>
-
-    <div className="turn-choice" onClick={() => {
-      setCpuLevel('HARD')
-      setScreen('game')
-    }}>
-      HARD
-    </div>
-  </div>
-)}
 
     {screen === 'game' && !onlineScreen && (
       <div className="game">
