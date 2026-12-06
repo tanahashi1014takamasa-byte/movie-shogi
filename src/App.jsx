@@ -5587,10 +5587,15 @@ deloreanAudio.play().then(() => {
 )}
 
 {screen === 'cpu-level' && (
-<div onClick={() => {
-  setCpuLevel('EASY')
-  setScreen('turn-select')
-}}>EASY</div>
+  <div className="cpu-level">
+    <div onClick={() => {
+      setCpuLevel('EASY')
+      setScreen('turn-select')
+    }}>EASY</div>
+
+    <div>NORMAL</div>
+    <div>HARD</div>
+  </div>
 )}
 
 {screen === 'turn-select' && (
