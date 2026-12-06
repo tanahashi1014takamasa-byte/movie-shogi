@@ -267,6 +267,7 @@ body {
 
 .turn-select {
   display: flex;
+  flex-direction: column;
  gap: 115px;
 margin-top: 0;
 align-items: center;
