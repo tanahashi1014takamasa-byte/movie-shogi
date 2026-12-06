@@ -572,12 +572,12 @@ background-position: center;
   cursor: pointer;
 }
 
-.turn-choice:last-child {
-  margin-top: 30px;
+.turn-choice:first-child {
+  transform: translateY(-100px);
 }
 
-.turn-choice:first-child {
-  margin-top: 50px;
+.turn-choice:last-child {
+  transform: translateY(100px);
 }
 
 
