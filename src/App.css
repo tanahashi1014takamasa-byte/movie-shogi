@@ -571,7 +571,13 @@ background-position: center;
   cursor: pointer;
 }
 
+.turn-choice:last-child {
+  margin-top: 50px;
+}
 
+.turn-choice:first-child {
+  margin-top: 20px;
+}
 
 .cpu-turn-select {
   gap: 30px;
