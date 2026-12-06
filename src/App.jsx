@@ -5597,7 +5597,10 @@ deloreanAudio.play().then(() => {
   setCpuLevel('NORMAL')
   setScreen('turn-select')
 }}>NORMAL</div>
-    <div>HARD</div>
+    <div onClick={() => {
+  setCpuLevel('HARD')
+  setScreen('turn-select')
+}}>HARD</div>
   </div>
 )}
 
