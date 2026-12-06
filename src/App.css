@@ -970,3 +970,8 @@ background-position: center;
   width: 250px !important;
   height: auto !important;
 }
+
+.cpu-turn-select .turn-choice:first-child,
+.cpu-turn-select .turn-choice:last-child {
+  margin-top: 0;
+}
