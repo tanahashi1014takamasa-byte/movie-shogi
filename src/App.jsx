@@ -536,6 +536,32 @@ const evaluatedCaptureMoves = captureMoves.filter(({ piece, move }) =>
   )
 )
 
+const pieceValues = {
+  'タイタニック': 100,
+  '白鯨': 90,
+  '国宝': 80,
+  'サイコ・ゴアマン': 70,
+  'ミスト': 60,
+  'ゾディアック': 50,
+  'CUBE': 40,
+}
+
+const highestCaptureValue = Math.max(
+  0,
+  ...evaluatedCaptureMoves.map(({ move }) => {
+    const target = pieces.find(
+      (p) => p.row === move.row && p.col === move.col
+    )
+    return pieceValues[target?.name] ?? 10
+  })
+)
+
+const bestCaptureMoves = evaluatedCaptureMoves.filter(({ move }) => {
+  const target = pieces.find(
+    (p) => p.row === move.row && p.col === move.col
+  )
+  return (pieceValues[target?.name] ?? 10) === highestCaptureValue
+})
 const cpuMove =
   cpuLevel === 'EASY'
     ? evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
@@ -543,9 +569,11 @@ const cpuMove =
       ? evaluatedTitanMoves[Math.floor(Math.random() * evaluatedTitanMoves.length)]
       : evaluatedWhaleMoves.length > 0
         ? evaluatedWhaleMoves[Math.floor(Math.random() * evaluatedWhaleMoves.length)]
-        : evaluatedCaptureMoves.length > 0
-          ? evaluatedCaptureMoves[Math.floor(Math.random() * evaluatedCaptureMoves.length)]
-          : evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
+        : cpuLevel === 'NORMAL' && bestCaptureMoves.length > 0
+          ? bestCaptureMoves[Math.floor(Math.random() * bestCaptureMoves.length)]
+          : evaluatedCaptureMoves.length > 0
+            ? evaluatedCaptureMoves[Math.floor(Math.random() * evaluatedCaptureMoves.length)]
+            : evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
 
 const timer = setTimeout(() => {
 
