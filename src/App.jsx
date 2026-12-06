@@ -569,11 +569,13 @@ const cpuMove =
       ? evaluatedTitanMoves[Math.floor(Math.random() * evaluatedTitanMoves.length)]
       : evaluatedWhaleMoves.length > 0
         ? evaluatedWhaleMoves[Math.floor(Math.random() * evaluatedWhaleMoves.length)]
-        : cpuLevel === 'NORMAL' && bestCaptureMoves.length > 0
-          ? bestCaptureMoves[Math.floor(Math.random() * bestCaptureMoves.length)]
-          : evaluatedCaptureMoves.length > 0
-            ? evaluatedCaptureMoves[Math.floor(Math.random() * evaluatedCaptureMoves.length)]
-            : evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
+        : cpuLevel === 'NORMAL' && escapeMoves.length > 0
+          ? escapeMoves[Math.floor(Math.random() * escapeMoves.length)]
+          : cpuLevel === 'NORMAL' && bestCaptureMoves.length > 0
+            ? bestCaptureMoves[Math.floor(Math.random() * bestCaptureMoves.length)]
+            : evaluatedCaptureMoves.length > 0
+              ? evaluatedCaptureMoves[Math.floor(Math.random() * evaluatedCaptureMoves.length)]
+              : evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
 
 const timer = setTimeout(() => {
 
@@ -3031,6 +3033,34 @@ const dangerousMoves = moves.filter(({ piece, move }) =>
         enemyMove.col === move.col
     )
   })
+)
+
+const threatenedCpuPieces = cpuPieces.filter((piece) =>
+  pieces.some((enemy) => {
+    if (
+      (enemy.side ?? 'player') === (piece.side ?? 'player') ||
+      enemy.name === 'ファニーゲーム' ||
+      (enemy.name === '白鯨' && enemy.whaleHidden)
+    ) {
+      return false
+    }
+
+    return getLegalMoves(enemy, pieces).some(
+      (enemyMove) =>
+        enemyMove.row === piece.row &&
+        enemyMove.col === piece.col
+    )
+  })
+)
+
+const escapeMoves = safeMoves.filter(({ piece, move }) =>
+  threatenedCpuPieces.includes(piece) &&
+  !dangerousMoves.some(
+    (danger) =>
+      danger.piece === piece &&
+      danger.move.row === move.row &&
+      danger.move.col === move.col
+  )
 )
 
 if (safeMoves.length === 0) {
