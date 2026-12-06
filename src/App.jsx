@@ -439,6 +439,8 @@ const dangerousMoves = moves.filter(({ piece, move }) =>
   })
 )
 
+
+
 if (safeMoves.length === 0) {
   if (turn === 'funnyGame') {
     setTurn(playerSide)
@@ -3034,6 +3036,8 @@ const dangerousMoves = moves.filter(({ piece, move }) =>
     )
   })
 )
+
+
 
 const threatenedCpuPieces = cpuPieces.filter((piece) =>
   pieces.some((enemy) => {
