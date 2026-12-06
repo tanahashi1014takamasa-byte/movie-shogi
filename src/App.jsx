@@ -495,7 +495,16 @@ const preferredMoves =
             danger.move.col === move.col
         )
       )
-    : safeMoves
+    : turn !== 'funnyGame' && cpuLevel === 'NORMAL'
+      ? safeMoves.filter(({ piece, move }) =>
+          !dangerousMoves.some(
+            (danger) =>
+              danger.piece === piece &&
+              danger.move.row === move.row &&
+              danger.move.col === move.col
+          )
+        )
+      : safeMoves
 
 const evaluatedMoves =
   preferredMoves.length > 0 ? preferredMoves : safeMoves
