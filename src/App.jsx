@@ -5586,7 +5586,7 @@ deloreanAudio.play().then(() => {
 
 
 {screen === 'turn-select' && (
-  <div className="turn-select">
+  <div className="turn-select cpu-turn-select">
     <div className="turn-choice" onClick={() => {
       setPieces(initialPiecesRef.current)
 setPlayerHand([
@@ -5673,8 +5673,6 @@ setPlayerSide('player')
 </div>
   </div>
 )}
-
-
 
     {screen === 'game' && !onlineScreen && (
       <div className="game">
