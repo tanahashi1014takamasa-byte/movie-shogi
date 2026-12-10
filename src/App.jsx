@@ -590,8 +590,134 @@ const bestCaptureMoves = evaluatedCaptureMoves.filter(({ move }) => {
   )
   return (pieceValues[target?.name] ?? 10) === highestCaptureValue
 })
+
+const hardPieceValues = {
+  'タイタニック': 10000,
+  '国宝': 900,
+  'ミミ': 800,
+  '武器人間': 750,
+  'ゾディアック': 700,
+  'サスペリア': 650,
+  '羅生門': 600,
+  'ミスト': 550,
+  'ウォーゲーム': 500,
+  'CUBE': 100,
+}
+
+const evaluateHardBoard = (board, cpuSide) => {
+  return board.reduce((score, piece) => {
+    const value = hardPieceValues[piece.name] ?? 0
+    const side = piece.side ?? 'player'
+
+    return score + (side === cpuSide ? value : -value)
+  }, 0)
+}
+
+const simulateHardMove = (board, choice) => {
+  const target = board.find(
+    (piece) =>
+      piece.row === choice.move.row &&
+      piece.col === choice.move.col
+  )
+
+  return board
+    .filter((piece) => piece !== target)
+    .map((piece) =>
+      piece === choice.piece
+        ? {
+            ...piece,
+            row: choice.move.row,
+            col: choice.move.col,
+            ...(piece.name === 'ミミ' &&
+            choice.move.row >= 6
+              ? { name: 'サイコ・ゴアマン' }
+              : {}),
+          }
+        : piece
+    )
+}
+
+const hardRentalNames = [
+  '白鯨',
+  'ファニーゲーム',
+  'ミッドサマー',
+  'デスノート',
+  'イカゲーム',
+  '関心領域',
+  'エスター',
+  'ブゴニア',
+  'バックルームズ',
+  'セトカン',
+]
+
+const getHardMoves = (board, side) => {
+  const searchBoard = board.filter(
+    (piece) => !hardRentalNames.includes(piece.name)
+  )
+
+  return searchBoard
+    .filter((piece) => (piece.side ?? 'player') === side)
+    .filter((piece) => hardPieceValues[piece.name] !== undefined)
+    .filter((piece) => piece.name !== 'ウォーゲーム')
+    .flatMap((piece) =>
+      getLegalMoves(piece, searchBoard).map((move) => ({
+        piece,
+        move,
+      }))
+    )
+}
+
+const chooseHardMove = (board) => {
+  const cpuSide = playerSide === 'player' ? 'opponent' : 'player'
+
+  const searchBoard = board.filter(
+    (piece) => !hardRentalNames.includes(piece.name)
+  )
+
+  const cpuMoves = getHardMoves(searchBoard, cpuSide)
+
+  let bestMove = null
+  let bestScore = -Infinity
+
+  cpuMoves.forEach((choice) => {
+    const afterCpu = simulateHardMove(searchBoard, choice)
+    const playerMoves = getHardMoves(
+      afterCpu,
+      cpuSide === 'player' ? 'opponent' : 'player'
+    )
+
+    let score = Infinity
+
+    if (playerMoves.length === 0) {
+      score = evaluateHardBoard(afterCpu, cpuSide)
+    } else {
+      playerMoves.forEach((reply) => {
+        const afterPlayer = simulateHardMove(afterCpu, reply)
+        score = Math.min(
+          score,
+          evaluateHardBoard(afterPlayer, cpuSide)
+        )
+      })
+    }
+
+    if (score > bestScore) {
+      bestScore = score
+      bestMove = choice
+    }
+  })
+
+  return bestMove
+}
+
+const hardMove =
+  cpuLevel === 'HARD'
+    ? chooseHardMove(pieces)
+    : null
+
 const cpuMove =
-  cpuLevel === 'EASY'
+  cpuLevel === 'HARD'
+    ? hardMove
+    : cpuLevel === 'EASY'
     ? evaluatedMoves[Math.floor(Math.random() * evaluatedMoves.length)]
     : evaluatedTitanMoves.length > 0
       ? evaluatedTitanMoves[Math.floor(Math.random() * evaluatedTitanMoves.length)]
