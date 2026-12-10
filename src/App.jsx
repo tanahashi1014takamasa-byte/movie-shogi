@@ -700,10 +700,13 @@ const chooseHardMove = (board) => {
       })
     }
 
-    if (score > bestScore) {
-      bestScore = score
-      bestMove = choice
-    }
+    if (
+  score > bestScore ||
+  (score === bestScore && Math.random() < 0.5)
+) {
+  bestScore = score
+  bestMove = choice
+}
   })
 
   return bestMove
