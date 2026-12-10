@@ -594,6 +594,8 @@ const bestCaptureMoves = evaluatedCaptureMoves.filter(({ move }) => {
 const hardPieceValues = {
   'タイタニック': 10000,
   '国宝': 900,
+  '吉沢亮': 850,
+  '横浜流星': 850,
   'ミミ': 800,
   '武器人間': 750,
   'ゾディアック': 700,
@@ -604,13 +606,33 @@ const hardPieceValues = {
   'CUBE': 100,
 }
 
-const evaluateHardBoard = (board, cpuSide) => {
-  return board.reduce((score, piece) => {
+const evaluateHardBoard = (board, cpuSide, cpuHand = [], enemyHand = []) => {
+  const boardScore = board.reduce((score, piece) => {
     const value = hardPieceValues[piece.name] ?? 0
     const side = piece.side ?? 'player'
 
     return score + (side === cpuSide ? value : -value)
   }, 0)
+
+  const mobilityScore = board.reduce((score, piece) => {
+    const side = piece.side ?? 'player'
+    const moves = getLegalMoves(piece, board).length
+    const value = moves * 2
+
+    return score + (side === cpuSide ? value : -value)
+  }, 0)
+
+  const cpuHandScore = cpuHand.reduce(
+    (score, piece) => score + (hardPieceValues[piece.name] ?? 0),
+    0
+  )
+
+  const enemyHandScore = enemyHand.reduce(
+    (score, piece) => score + (hardPieceValues[piece.name] ?? 0),
+    0
+  )
+
+  return boardScore + mobilityScore + cpuHandScore - enemyHandScore
 }
 
 const simulateHardMove = (board, choice) => {
@@ -619,6 +641,20 @@ const simulateHardMove = (board, choice) => {
       piece.row === choice.move.row &&
       piece.col === choice.move.col
   )
+
+  if (choice.fromHand) {
+  return [
+    ...board,
+    {
+      ...choice.piece,
+      row: choice.move.row,
+      col: choice.move.col,
+      side: choice.piece.side,
+      fromHand: undefined,
+      handIndex: undefined,
+    },
+  ]
+}
 
   return board
     .filter((piece) => piece !== target)
@@ -667,38 +703,87 @@ const getHardMoves = (board, side) => {
     )
 }
 
-const chooseHardMove = (board) => {
+const getHardDropMoves = (board, hand, side) => {
+  const emptySquares = []
+
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      if (!board.some(
+        (piece) => piece.row === row && piece.col === col
+      )) {
+        emptySquares.push({ row, col })
+      }
+    }
+  }
+
+  return hand
+  .flatMap((piece, handIndex) =>
+    hardRentalNames.includes(piece.name)
+      ? []
+      : 
+      emptySquares.map((move) => ({
+        piece: { ...piece, side },
+        move,
+        fromHand: true,
+        handIndex,
+      }))
+    )
+}
+
+const chooseHardMove = (board, cpuHand, enemyHand) => {
   const cpuSide = playerSide === 'player' ? 'opponent' : 'player'
 
   const searchBoard = board.filter(
     (piece) => !hardRentalNames.includes(piece.name)
   )
 
-  const cpuMoves = getHardMoves(searchBoard, cpuSide)
+  const cpuMoves = [
+  ...getHardMoves(searchBoard, cpuSide),
+  ...getHardDropMoves(searchBoard, cpuHand, cpuSide),
+]
 
-  let bestMove = null
-  let bestScore = -Infinity
+ let bestMove = null
+let bestScore = -Infinity
 
-  cpuMoves.forEach((choice) => {
-    const afterCpu = simulateHardMove(searchBoard, choice)
-    const playerMoves = getHardMoves(
-      afterCpu,
-      cpuSide === 'player' ? 'opponent' : 'player'
+cpuMoves.forEach((choice) => {
+  const afterCpu = simulateHardMove(searchBoard, choice)
+  const nextCpuHand = choice.fromHand
+  ? cpuHand.filter((_, index) => index !== choice.handIndex)
+  : cpuHand
+  const enemySide = cpuSide === 'player' ? 'opponent' : 'player'
+  const playerMoves = [
+  ...getHardMoves(afterCpu, enemySide),
+  ...getHardDropMoves(afterCpu, enemyHand, enemySide),
+]
+
+  let score = Infinity
+
+ if (playerMoves.length === 0) {
+  score = evaluateHardBoard(
+    afterCpu,
+    cpuSide,
+    nextCpuHand,
+    enemyHand
+  )
+} else {
+  playerMoves.forEach((reply) => {
+    const afterPlayer = simulateHardMove(afterCpu, reply)
+
+    const nextEnemyHand = reply.fromHand
+      ? enemyHand.filter((_, index) => index !== reply.handIndex)
+      : enemyHand
+
+    score = Math.min(
+      score,
+      evaluateHardBoard(
+        afterPlayer,
+        cpuSide,
+        nextCpuHand,
+        nextEnemyHand
+      )
     )
-
-    let score = Infinity
-
-    if (playerMoves.length === 0) {
-      score = evaluateHardBoard(afterCpu, cpuSide)
-    } else {
-      playerMoves.forEach((reply) => {
-        const afterPlayer = simulateHardMove(afterCpu, reply)
-        score = Math.min(
-          score,
-          evaluateHardBoard(afterPlayer, cpuSide)
-        )
-      })
-    }
+  })
+}
 
     if (
   score > bestScore ||
@@ -714,7 +799,7 @@ const chooseHardMove = (board) => {
 
 const hardMove =
   cpuLevel === 'HARD'
-    ? chooseHardMove(pieces)
+    ? chooseHardMove(pieces, opponentHand, playerHand)
     : null
 
 const cpuMove =
@@ -745,6 +830,24 @@ const timer = setTimeout(() => {
   ...count,
   opponent: count.opponent + 1,
 }))
+}
+
+if (cpuMove.fromHand) {
+  setOpponentHand((hand) =>
+    hand.filter((piece, index) =>
+      index !== cpuMove.handIndex
+    )
+  )
+
+  return [
+    ...currentPieces,
+    {
+      ...cpuMove.piece,
+      row: cpuMove.move.row,
+      col: cpuMove.move.col,
+      side: playerSide === 'player' ? 'opponent' : 'player',
+    },
+  ]
 }
 
  const capturedPiece = currentPieces.find(
