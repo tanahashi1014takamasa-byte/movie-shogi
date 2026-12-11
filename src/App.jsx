@@ -622,6 +622,31 @@ const evaluateHardBoard = (board, cpuSide, cpuHand = [], enemyHand = []) => {
     return score + (side === cpuSide ? value : -value)
   }, 0)
 
+  const attackScore = board.reduce((score, piece) => {
+    const side = piece.side ?? 'player'
+
+    const attackValue = getLegalMoves(piece, board).reduce(
+      (total, move) => {
+        const target = board.find(
+          (p) =>
+            p.row === move.row &&
+            p.col === move.col &&
+            (p.side ?? 'player') !== side &&
+            !(p.name === '白鯨' && p.whaleHidden)
+        )
+
+        if (!target) return total
+
+        return total + Math.round(
+          Math.min(hardPieceValues[target.name] ?? 0, 1000) * 0.25
+        )
+      },
+      0
+    )
+
+    return score + (side === cpuSide ? attackValue : -attackValue)
+  }, 0)
+
   const cpuHandScore = cpuHand.reduce(
     (score, piece) => score + (hardPieceValues[piece.name] ?? 0),
     0
@@ -632,7 +657,7 @@ const evaluateHardBoard = (board, cpuSide, cpuHand = [], enemyHand = []) => {
     0
   )
 
-  return boardScore + mobilityScore + cpuHandScore - enemyHandScore
+  return boardScore + mobilityScore + attackScore + cpuHandScore - enemyHandScore
 }
 
 const simulateHardMove = (board, choice) => {
