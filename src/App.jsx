@@ -597,6 +597,7 @@ const hardPieceValues = {
   '吉沢亮': 850,
   '横浜流星': 850,
   'ミミ': 800,
+  'サイコ・ゴアマン': 800,
   '武器人間': 750,
   'ゾディアック': 700,
   'サスペリア': 650,
@@ -661,11 +662,19 @@ const evaluateHardBoard = (board, cpuSide, cpuHand = [], enemyHand = []) => {
 }
 
 const simulateHardMove = (board, choice) => {
-  const target = board.find(
-    (piece) =>
-      piece.row === choice.move.row &&
-      piece.col === choice.move.col
-  )
+  const capturedPieces = board.filter(
+  (piece) =>
+    piece.row === choice.move.row &&
+    piece.col === choice.move.col
+)
+
+const target = capturedPieces[0]
+
+const cpuTrapCubeCaptured = capturedPieces.some(
+  (captured) =>
+    captured.name === 'CUBE' &&
+    captured.col === trapCube
+)
 
   if (choice.fromHand) {
   return [
@@ -682,7 +691,10 @@ const simulateHardMove = (board, choice) => {
 }
 
   return board
-    .filter((piece) => piece !== target)
+  .filter((piece) =>
+    !capturedPieces.includes(piece) &&
+    (!cpuTrapCubeCaptured || piece !== choice.piece)
+  )
     .map((piece) =>
       piece === choice.piece
         ? {
@@ -690,12 +702,55 @@ const simulateHardMove = (board, choice) => {
             row: choice.move.row,
             col: choice.move.col,
             ...(piece.name === 'ミミ' &&
-            choice.move.row >= 6
-              ? { name: 'サイコ・ゴアマン' }
-              : {}),
+choice.move.row >= 6
+  ? {
+      name: 'サイコ・ゴアマン',
+      image: psychoGoreman,
+    }
+  : {}),
           }
         : piece
     )
+}
+
+const simulateHardHand = (hand, choice, capturedPieces) => {
+  let nextHand = choice.fromHand
+    ? hand.filter((_, index) => index !== choice.handIndex)
+    : [...hand]
+
+    const cpuTrapCubeCaptured =
+  capturedPieces.some(
+    (captured) =>
+      captured.name === 'CUBE' &&
+      captured.col === trapCube
+  )
+
+  if (
+  choice.piece.name === 'ゾディアック' &&
+  !cpuTrapCubeCaptured
+) {
+    const newHand = capturedPieces.filter(
+  (captured) =>
+    captured.name !== '国宝' &&
+    !(captured.name === 'CUBE' && captured.col === trapCube)
+)
+
+    nextHand = [...nextHand, ...newHand]
+  }
+
+  const kokuhou = capturedPieces.find(
+    (captured) => captured.name === '国宝'
+  )
+
+  if (kokuhou) {
+    nextHand = [
+      ...nextHand,
+      { ...kokuhou, name: '吉沢亮', image: yoshizawa },
+      { ...kokuhou, name: '横浜流星', image: ryusei },
+    ]
+  }
+
+  return nextHand
 }
 
 const hardRentalNames = [
@@ -718,7 +773,7 @@ const getHardMoves = (board, side) => {
 
   return searchBoard
     .filter((piece) => (piece.side ?? 'player') === side)
-    .filter((piece) => hardPieceValues[piece.name] !== undefined)
+    
     .filter((piece) => piece.name !== 'ウォーゲーム')
     .flatMap((piece) =>
       getLegalMoves(piece, searchBoard).map((move) => ({
@@ -755,6 +810,90 @@ const getHardDropMoves = (board, hand, side) => {
     )
 }
 
+const searchHardPosition = (
+  board,
+  cpuHand,
+  enemyHand,
+  side,
+  cpuSide,
+  depth,
+  alpha,
+  beta
+) => {
+  if (depth === 0) {
+    return evaluateHardBoard(
+      board,
+      cpuSide,
+      cpuHand,
+      enemyHand
+    )
+  }
+
+  const isCpuTurn = side === cpuSide
+  const hand = isCpuTurn ? cpuHand : enemyHand
+
+  const moves = [
+    ...getHardMoves(board, side),
+    ...getHardDropMoves(board, hand, side),
+  ]
+
+  if (moves.length === 0) {
+    return evaluateHardBoard(
+      board,
+      cpuSide,
+      cpuHand,
+      enemyHand
+    )
+  }
+
+  let bestScore = isCpuTurn ? -Infinity : Infinity
+
+  for (const choice of moves) {
+    const capturedPieces = board.filter(
+      (piece) =>
+        piece.row === choice.move.row &&
+        piece.col === choice.move.col
+    )
+
+    const afterMove = simulateHardMove(board, choice)
+
+    const nextHand = simulateHardHand(
+      hand,
+      choice,
+      capturedPieces
+    )
+
+    const nextCpuHand = isCpuTurn ? nextHand : cpuHand
+    const nextEnemyHand = isCpuTurn ? enemyHand : nextHand
+    const nextSide = isCpuTurn
+      ? (cpuSide === 'player' ? 'opponent' : 'player')
+      : cpuSide
+
+    const score = searchHardPosition(
+      afterMove,
+      nextCpuHand,
+      nextEnemyHand,
+      nextSide,
+      cpuSide,
+      depth - 1,
+      alpha,
+      beta
+    )
+
+    if (isCpuTurn) {
+      bestScore = Math.max(bestScore, score)
+      alpha = Math.max(alpha, bestScore)
+    } else {
+      bestScore = Math.min(bestScore, score)
+      beta = Math.min(beta, bestScore)
+    }
+
+    if (beta <= alpha) break
+  }
+
+  return bestScore
+}
+
 const chooseHardMove = (board, cpuHand, enemyHand) => {
   const cpuSide = playerSide === 'player' ? 'opponent' : 'player'
 
@@ -767,48 +906,37 @@ const chooseHardMove = (board, cpuHand, enemyHand) => {
   ...getHardDropMoves(searchBoard, cpuHand, cpuSide),
 ]
 
+const searchDepth = 4
+
  let bestMove = null
 let bestScore = -Infinity
 
 cpuMoves.forEach((choice) => {
+  const cpuCapturedPieces = searchBoard.filter(
+  (piece) =>
+    piece.row === choice.move.row &&
+    piece.col === choice.move.col
+)
+
+const nextCpuHand = simulateHardHand(
+  cpuHand,
+  choice,
+  cpuCapturedPieces
+)
+
   const afterCpu = simulateHardMove(searchBoard, choice)
-  const nextCpuHand = choice.fromHand
-  ? cpuHand.filter((_, index) => index !== choice.handIndex)
-  : cpuHand
-  const enemySide = cpuSide === 'player' ? 'opponent' : 'player'
-  const playerMoves = [
-  ...getHardMoves(afterCpu, enemySide),
-  ...getHardDropMoves(afterCpu, enemyHand, enemySide),
-]
+const enemySide = cpuSide === 'player' ? 'opponent' : 'player'
 
-  let score = Infinity
-
- if (playerMoves.length === 0) {
-  score = evaluateHardBoard(
-    afterCpu,
-    cpuSide,
-    nextCpuHand,
-    enemyHand
-  )
-} else {
-  playerMoves.forEach((reply) => {
-    const afterPlayer = simulateHardMove(afterCpu, reply)
-
-    const nextEnemyHand = reply.fromHand
-      ? enemyHand.filter((_, index) => index !== reply.handIndex)
-      : enemyHand
-
-    score = Math.min(
-      score,
-      evaluateHardBoard(
-        afterPlayer,
-        cpuSide,
-        nextCpuHand,
-        nextEnemyHand
-      )
-    )
-  })
-}
+const score = searchHardPosition(
+  afterCpu,
+  nextCpuHand,
+  enemyHand,
+  enemySide,
+  cpuSide,
+  searchDepth - 1,
+  -Infinity,
+  Infinity
+)
 
     if (
   score > bestScore ||
