@@ -906,7 +906,7 @@ const chooseHardMove = (board, cpuHand, enemyHand) => {
   ...getHardDropMoves(searchBoard, cpuHand, cpuSide),
 ]
 
-const searchDepth = 4
+const searchDepth = 2
 
  let bestMove = null
 let bestScore = -Infinity
