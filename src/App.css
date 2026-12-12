@@ -420,25 +420,24 @@ background-position: center;
   position: fixed;
   top: 20px;
   left: 20px;
-  width: 120px;
-  height: 55px;
+  width: 95px;
+  height: 42px;
 
-  background: #493522;
+  background: linear-gradient(180deg, #d99b55, #a96832);
+  border: 3px solid #75421f;
+  border-radius: 10px;
 
-  border: 2px solid #2b1c10;
-  border-radius: 2px;
-
-  color: #d8c5a0;
-  font-family: "Yu Mincho", serif;
-  font-size: 21px;
-  font-weight: normal;
-  letter-spacing: 3px;
+  color: #fff8df;
+  font-family: "Arial Rounded MT Bold", "Yu Gothic", sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
 
   box-shadow:
-    inset 0 0 3px rgba(0, 0, 0, 0.5),
-    0 3px 5px rgba(0, 0, 0, 0.6);
+    inset 0 2px 3px rgba(255, 230, 180, 0.7),
+    0 3px 5px rgba(0, 0, 0, 0.5);
 
-  text-shadow: 1px 1px 2px #21150c;
+  text-shadow: 1px 2px 2px #75421f;
   cursor: pointer;
 }
 
