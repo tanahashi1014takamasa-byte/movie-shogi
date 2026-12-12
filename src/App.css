@@ -418,13 +418,10 @@ background-position: center;
 
 .piece-guide > button {
   position: fixed;
-top: 12px;
-left: 12px;
-width: 100px;
-height: 45px;
-font-size: 23px;
-letter-spacing: 2px;
-border: 3px solid #382313;
+  top: 20px;
+  left: 10px;
+  width: 120px;
+  height: 65px;
 
   background:
     repeating-linear-gradient(
