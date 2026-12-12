@@ -416,7 +416,7 @@ background-position: center;
   white-space: pre-line;
 }
 
-.piece-guide > button {
+.piece-guide > button.home-button {
   position: fixed;
   top: 20px;
   left: 20px;
