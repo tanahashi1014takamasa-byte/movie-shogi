@@ -2596,13 +2596,13 @@ const checkDeathNoteStroke = (stroke) => {
   targetCanvas.width = 400
   targetCanvas.height = 600
 
-  targetCtx.font = '900 78px sans-serif'
+  targetCtx.font = '900 300px sans-serif'
   targetCtx.textAlign = 'center'
   targetCtx.textBaseline = 'middle'
   targetCtx.strokeStyle = '#000'
   targetCtx.lineWidth = 5
   targetCtx.setLineDash([3, 8])
-  targetCtx.strokeText(char, 200, 85)
+  targetCtx.strokeText(char, 200, 300)
 
   const traceCanvas = document.createElement('canvas')
   const traceCtx = traceCanvas.getContext('2d')
@@ -8077,24 +8077,23 @@ onPointerMove={(event) => {
     touchAction: 'none',
   }}
 >
-  {Array.from(deathNoteNames[0]?.name || '').map((char, index) => (
+{Array.from(deathNoteNames[0]?.name || '')[deathNoteCharIndex] && (
   <text
-    key={index}
     x="200"
-    y={85 + index * 85}
+    y="300"
     textAnchor="middle"
     dominantBaseline="middle"
-    fontSize="160"
+    fontSize="300"
     fontWeight="900"
-    fill={index < deathNoteCharIndex ? '#222' : 'none'}
-    stroke={index === deathNoteCharIndex ? '#777' : 'none'}
-    strokeWidth="5"
+    fill="none"
+    stroke="#777"
+    strokeWidth="8"
     strokeDasharray="3 8"
     strokeLinecap="round"
   >
-    {char}
+    {Array.from(deathNoteNames[0]?.name || '')[deathNoteCharIndex]}
   </text>
-))}
+)}
   {deathNoteStroke.map((stroke, index) => (
   <polyline
     key={index}
