@@ -2437,6 +2437,8 @@ const [usedDeathNoteLetters, setUsedDeathNoteLetters] = useState([])
 const [deathNoteSelected, setDeathNoteSelected] = useState([])
 const [deathNoteTime, setDeathNoteTime] = useState(10)
 const [deathNoteLocked, setDeathNoteLocked] = useState(false)
+const [isDeathNoteDrawing, setIsDeathNoteDrawing] = useState(false)
+const [deathNoteStroke, setDeathNoteStroke] = useState([])
 const [showInterestArea, setShowInterestArea] = useState(false)
 const [showEsther, setShowEsther] = useState(false)
 const [showBugonia, setShowBugonia] = useState(false)
@@ -7960,6 +7962,24 @@ padding: '8px',
 
 <svg
   viewBox="0 0 400 600"
+  onPointerDown={() => {
+  setIsDeathNoteDrawing(true)
+  setDeathNoteStroke([])
+}}
+onPointerUp={() => setIsDeathNoteDrawing(false)}
+onPointerLeave={() => setIsDeathNoteDrawing(false)}
+
+onPointerMove={(event) => {
+  if (!isDeathNoteDrawing) return
+
+  const rect = event.currentTarget.getBoundingClientRect()
+
+  const x = (event.clientX - rect.left) / rect.width * 400
+  const y = (event.clientY - rect.top) / rect.height * 600
+
+  setDeathNoteStroke((prev) => [...prev, { x, y }])
+}}
+
   style={{
     position: 'absolute',
     top: '8%',
@@ -7967,6 +7987,7 @@ padding: '8px',
     width: '42%',
     height: '82%',
     overflow: 'visible',
+    touchAction: 'none',
   }}
 >
   <text
@@ -7984,6 +8005,14 @@ padding: '8px',
   >
     {Array.from(deathNoteNames[0]?.name || '')[0] || ''}
   </text>
+  <polyline
+  points={deathNoteStroke.map((point) => `${point.x},${point.y}`).join(' ')}
+  fill="none"
+  stroke="#d94bff"
+  strokeWidth="12"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+/>
 </svg>
 </div>
 
