@@ -7969,9 +7969,9 @@ padding: '8px',
       justifyContent: 'center',
       alignItems: 'center',
       writingMode: 'vertical-rl',
-      fontSize: '80px',
+      fontSize: `${Math.min(450 / Math.max(1, (deathNoteNames[0]?.name || '').length), 100)}px`,
       color: '#777',
-      letterSpacing: '5px',
+      letterSpacing: '0px',
     }}
   >
     {deathNoteNames[0]?.name || ''}
