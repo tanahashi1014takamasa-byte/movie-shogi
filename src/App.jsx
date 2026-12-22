@@ -7958,25 +7958,33 @@ padding: '8px',
     }}
   />
 
-  <div
-    style={{
-      position: 'absolute',
-      top: '8%',
-      right: '9%',
-      height: '82%',
-      width: '42%',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      writingMode: 'vertical-rl',
-      fontSize: 'min(55vh, 45vw)',
-      fontWeight: '900',
-      color: '#777',
-      letterSpacing: '0px',
-    }}
+<svg
+  viewBox="0 0 400 600"
+  style={{
+    position: 'absolute',
+    top: '8%',
+    right: '9%',
+    width: '42%',
+    height: '82%',
+    overflow: 'visible',
+  }}
+>
+  <text
+    x="200"
+    y="300"
+    textAnchor="middle"
+    dominantBaseline="middle"
+    fontSize="460"
+    fontWeight="900"
+    fill="none"
+    stroke="#777"
+    strokeWidth="5"
+    strokeDasharray="3 8"
+    strokeLinecap="round"
   >
     {Array.from(deathNoteNames[0]?.name || '')[0] || ''}
-  </div>
+  </text>
+</svg>
 </div>
 
     <div
