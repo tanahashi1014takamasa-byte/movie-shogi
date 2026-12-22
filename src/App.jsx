@@ -7977,6 +7977,12 @@ onPointerMove={(event) => {
   const x = (event.clientX - rect.left) / rect.width * 400
   const y = (event.clientY - rect.top) / rect.height * 600
 
+  if (x < 0 || x > 400 || y < 0 || y > 600) {
+  setDeathNoteStroke([])
+  setIsDeathNoteDrawing(false)
+  return
+}
+
   setDeathNoteStroke((prev) => {
   const updated = [...prev]
   updated[updated.length - 1] = [
