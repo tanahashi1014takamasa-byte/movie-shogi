@@ -7964,6 +7964,7 @@ padding: '8px',
   viewBox="0 0 400 600"
   onPointerDown={() => {
   setIsDeathNoteDrawing(true)
+  setDeathNoteStroke((prev) => [...prev, []])
 }}
 onPointerUp={() => setIsDeathNoteDrawing(false)}
 onPointerLeave={() => setIsDeathNoteDrawing(false)}
@@ -7976,7 +7977,14 @@ onPointerMove={(event) => {
   const x = (event.clientX - rect.left) / rect.width * 400
   const y = (event.clientY - rect.top) / rect.height * 600
 
-  setDeathNoteStroke((prev) => [...prev, { x, y }])
+  setDeathNoteStroke((prev) => {
+  const updated = [...prev]
+  updated[updated.length - 1] = [
+    ...(updated[updated.length - 1] || []),
+    { x, y },
+  ]
+  return updated
+})
 }}
 
   style={{
@@ -8004,14 +8012,17 @@ onPointerMove={(event) => {
   >
     {Array.from(deathNoteNames[0]?.name || '')[0] || ''}
   </text>
+  {deathNoteStroke.map((stroke, index) => (
   <polyline
-  points={deathNoteStroke.map((point) => `${point.x},${point.y}`).join(' ')}
-  fill="none"
-  stroke="#d94bff"
-  strokeWidth="12"
-  strokeLinecap="round"
-  strokeLinejoin="round"
-/>
+    key={index}
+    points={stroke.map((point) => `${point.x},${point.y}`).join(' ')}
+    fill="none"
+    stroke="#d94bff"
+    strokeWidth="12"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+))}
 </svg>
 </div>
 
