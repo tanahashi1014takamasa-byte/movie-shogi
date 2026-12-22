@@ -8057,17 +8057,7 @@ height: '36px',
   }}
 >
 
-<div
-  style={{
-    color: '#ff5555',
-    fontSize: '28px',
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginTop: '12px',
-  }}
->
-  残り時間：{deathNoteTime}秒
-</div>
+
   {deathNoteSelected.join('・')}
 </div>
 
