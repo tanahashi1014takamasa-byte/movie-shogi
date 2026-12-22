@@ -7969,12 +7969,12 @@ padding: '8px',
       justifyContent: 'center',
       alignItems: 'center',
       writingMode: 'vertical-rl',
-      fontSize: `${Math.min(450 / Math.max(1, (deathNoteNames[0]?.name || '').length), 100)}px`,
+      fontSize: 'min(55vh, 45vw)',
       color: '#777',
       letterSpacing: '0px',
     }}
   >
-    {deathNoteNames[0]?.name || ''}
+    {Array.from(deathNoteNames[0]?.name || '')[0] || ''}
   </div>
 </div>
 
