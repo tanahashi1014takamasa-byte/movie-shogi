@@ -7929,12 +7929,12 @@ padding: '8px',
 {roomId ? (
   <div
     style={{
-width: '100%',
-height: '100%',
-display: 'flex',
-flexDirection: 'column',
-justifyContent: 'center',
-alignItems: 'center',
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
     }}
   >
     <img
@@ -7942,10 +7942,22 @@ alignItems: 'center',
       alt="DEATH NOTE"
       style={{
         maxWidth: '95%',
-        maxHeight: '90%',
+        maxHeight: '75vh',
         objectFit: 'contain',
       }}
     />
+
+    <div
+      style={{
+        color: '#ff5555',
+        fontSize: '28px',
+        fontWeight: 'bold',
+        textAlign: 'center',
+        marginTop: '8px',
+      }}
+    >
+      残り時間：{deathNoteTime}秒
+    </div>
   </div>
 ) : (
 
