@@ -2709,6 +2709,7 @@ setDeathNoteNames(
 
   useEffect(() => {
   if (!showDeathNoteBoard) return
+  if (turn !== 'player') return
 
 if (deathNoteTime <= 0) {
   setShowDeathNoteBoard(false)
@@ -8024,6 +8025,7 @@ padding: '8px',
 <svg
   viewBox="0 0 400 600"
   onPointerDown={() => {
+    if (turn !== 'player') return
   setIsDeathNoteDrawing(true)
   clearTimeout(deathNoteStrokeTimerRef.current)
   setDeathNoteStroke((prev) => [...prev, []])
@@ -8035,8 +8037,17 @@ onPointerUp={() => {
 
   deathNoteStrokeTimerRef.current = setTimeout(() => {
     if (checkDeathNoteStroke(deathNoteStroke)) {
-      setDeathNoteCharIndex((index) => index + 1)
-    }
+  setDeathNoteCharIndex((index) => index + 1)
+  setDeathNoteTime(10)
+
+  setTurn((currentTurn) => {
+    if (currentTurn === 'player') return 'opponent'
+
+    return pieces.some((piece) => piece.name === 'ファニーゲーム')
+      ? 'funnyGame'
+      : 'player'
+  })
+}
 
     setDeathNoteStroke([])
   }, 1000)
