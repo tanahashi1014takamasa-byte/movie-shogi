@@ -7898,7 +7898,7 @@ if (index === 0) {
     DEATH NOTE
   </button>
 )}
-
+{showDeathNoteBoard && <div style={{color: 'red'}}>表示テスト</div>}
 {showDeathNoteBoard && (
   <div
     style={{
