@@ -7970,6 +7970,7 @@ padding: '8px',
       alignItems: 'center',
       writingMode: 'vertical-rl',
       fontSize: 'min(55vh, 45vw)',
+      fontWeight: '900',
       color: '#777',
       letterSpacing: '0px',
     }}
