@@ -7964,7 +7964,6 @@ padding: '8px',
   viewBox="0 0 400 600"
   onPointerDown={() => {
   setIsDeathNoteDrawing(true)
-  setDeathNoteStroke([])
 }}
 onPointerUp={() => setIsDeathNoteDrawing(false)}
 onPointerLeave={() => setIsDeathNoteDrawing(false)}
