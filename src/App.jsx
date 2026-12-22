@@ -2628,13 +2628,16 @@ const createDeathNoteLetters = () => {
   setUsedDeathNoteLetters([])
 }
 
+const randomPiece =
+  targetPieces[Math.floor(Math.random() * targetPieces.length)]
+
 setDeathNoteNames(
-  targetPieces.map((piece, index) => ({
-    id: index,
-    name: getDeathNoteName(piece.name).replace(/・/g, ''),
-    x: 10 + Math.random() * 80,
-    y: 10 + Math.random() * 70,
-  }))
+  randomPiece
+    ? [{
+        id: 0,
+        name: getDeathNoteName(randomPiece.name).replace(/・/g, ''),
+      }]
+    : []
 )
   setDeathNoteTime(10)
 }
@@ -7903,6 +7906,7 @@ if (index === 0) {
       cursor: 'pointer',
     }}
  onClick={() => {
+  createDeathNoteLetters()
   setShowDeathNoteBoard(true)
 }}
   >
@@ -7937,15 +7941,42 @@ padding: '8px',
       alignItems: 'center',
     }}
   >
-    <img
-      src={note}
-      alt="DEATH NOTE"
-      style={{
-        maxWidth: '95%',
-        maxHeight: '75vh',
-        objectFit: 'contain',
-      }}
-    />
+<div
+  style={{
+    position: 'relative',
+    display: 'inline-block',
+  }}
+>
+  <img
+    src={note}
+    alt="DEATH NOTE"
+    style={{
+      display: 'block',
+      maxWidth: '95%',
+      maxHeight: '75vh',
+      objectFit: 'contain',
+    }}
+  />
+
+  <div
+    style={{
+      position: 'absolute',
+      top: '8%',
+      right: '9%',
+      height: '82%',
+      width: '42%',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      writingMode: 'vertical-rl',
+      fontSize: '30px',
+      color: '#777',
+      letterSpacing: '5px',
+    }}
+  >
+    {deathNoteNames[0]?.name || ''}
+  </div>
+</div>
 
     <div
       style={{
