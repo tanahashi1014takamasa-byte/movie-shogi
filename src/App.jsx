@@ -94,6 +94,8 @@ import jaws from './assets/jaws.png'
 
 import cpuBattle from './assets/CPU対戦.png'
 
+import note from './assets/note.png'
+
 function App() {
   const [screen, setScreen] = useState('opening')
   const [cpuLevel, setCpuLevel] = useState('EASY')
@@ -2429,6 +2431,8 @@ const [showUsogui, setShowUsogui] = useState(false)
 const [showDNote, setShowDNote] = useState(false)
 const [showDeathNoteBoard, setShowDeathNoteBoard] = useState(false)
 const [deathNoteLetters, setDeathNoteLetters] = useState([])
+const [deathNoteNames, setDeathNoteNames] = useState([])
+const deathNoteCanvasRef = useRef(null)
 const [usedDeathNoteLetters, setUsedDeathNoteLetters] = useState([])
 const [deathNoteSelected, setDeathNoteSelected] = useState([])
 const [deathNoteTime, setDeathNoteTime] = useState(10)
@@ -2578,16 +2582,23 @@ useEffect(() => {
 }, [selectedStage, showTrex, trexPosition, pieces])
 
 const createDeathNoteLetters = () => {
-  const getDeathNoteName = (name) =>
-  name === 'CUBE' ? 'キューブ' : name
-  const letters = pieces
-  .flatMap((piece) =>
-    Array.from(getDeathNoteName(piece.name).replace(/・/g, '')).flatMap((char) =>
-      piece.name === '国宝'
-        ? Math.random() < 0.25 ? [char] : []
-        : [char]
-    )
+  const targetPieces = pieces.filter(
+    (piece) =>
+      !hardRentalNames.includes(piece.name) &&
+      piece.name !== 'タイタニック'
   )
+
+  const getDeathNoteName = (name) =>
+    name === 'CUBE' ? 'キューブ' : name
+
+  const letters = targetPieces
+    .flatMap((piece) =>
+      Array.from(getDeathNoteName(piece.name).replace(/・/g, '')).flatMap((char) =>
+        piece.name === '国宝'
+          ? Math.random() < 0.25 ? [char] : []
+          : [char]
+      )
+    )
     .sort(() => Math.random() - 0.5)
   .slice(0, Math.ceil(pieces.reduce(
     (total, piece) => total + piece.name.replace(/・/g, '').length,
@@ -2604,6 +2615,15 @@ const createDeathNoteLetters = () => {
   )
   setUsedDeathNoteLetters([])
 }
+
+setDeathNoteNames(
+  targetPieces.map((piece, index) => ({
+    id: index,
+    name: getDeathNoteName(piece.name).replace(/・/g, ''),
+    x: 10 + Math.random() * 80,
+    y: 10 + Math.random() * 70,
+  }))
+)
   setDeathNoteTime(10)
 }
 
@@ -7894,7 +7914,30 @@ if (index === 0) {
 padding: '8px',
     }}
   >
-    {deathNoteLetters.map((letter) => (
+
+{roomId ? (
+  <div
+    style={{
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+    }}
+  >
+    <img
+      src={note}
+      alt="DEATH NOTE"
+      style={{
+        maxWidth: '95%',
+        maxHeight: '90%',
+        objectFit: 'contain',
+      }}
+    />
+  </div>
+) : (
+
+    deathNoteLetters.map((letter) => (
       <button
   key={letter.id}
  onClick={() => {
@@ -7978,7 +8021,7 @@ height: '36px',
 >
         {letter.char}
       </button>
-    ))}
+    )))}
 
 <div
   style={{
@@ -8003,6 +8046,8 @@ height: '36px',
 </div>
   {deathNoteSelected.join('・')}
 </div>
+
+
 
   </div>
 )}
