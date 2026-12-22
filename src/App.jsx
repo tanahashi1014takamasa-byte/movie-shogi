@@ -8045,13 +8045,13 @@ height: '36px',
   }}
 >
 
-  <div
+<div
   style={{
-    width: '100%',
     color: '#ff5555',
     fontSize: '28px',
     fontWeight: 'bold',
     textAlign: 'center',
+    marginTop: '12px',
   }}
 >
   残り時間：{deathNoteTime}秒
