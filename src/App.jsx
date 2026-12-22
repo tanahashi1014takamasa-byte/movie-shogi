@@ -2582,9 +2582,21 @@ useEffect(() => {
 }, [selectedStage, showTrex, trexPosition, pieces])
 
 const createDeathNoteLetters = () => {
+  const rentalNames = [
+  '白鯨',
+  'ファニーゲーム',
+  'ミッドサマー',
+  'デスノート',
+  'イカゲーム',
+  '関心領域',
+  'エスター',
+  'ブゴニア',
+  'バックルームズ',
+  'セトカン',
+]
   const targetPieces = pieces.filter(
     (piece) =>
-      !hardRentalNames.includes(piece.name) &&
+      !rentalNames.includes(piece.name) &&
       piece.name !== 'タイタニック'
   )
 
