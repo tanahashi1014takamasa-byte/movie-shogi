@@ -2433,12 +2433,14 @@ const [showDeathNoteBoard, setShowDeathNoteBoard] = useState(false)
 const [deathNoteLetters, setDeathNoteLetters] = useState([])
 const [deathNoteNames, setDeathNoteNames] = useState([])
 const deathNoteCanvasRef = useRef(null)
+const deathNoteStrokeTimerRef = useRef(null)
 const [usedDeathNoteLetters, setUsedDeathNoteLetters] = useState([])
 const [deathNoteSelected, setDeathNoteSelected] = useState([])
 const [deathNoteTime, setDeathNoteTime] = useState(10)
 const [deathNoteLocked, setDeathNoteLocked] = useState(false)
 const [isDeathNoteDrawing, setIsDeathNoteDrawing] = useState(false)
 const [deathNoteStroke, setDeathNoteStroke] = useState([])
+const [deathNoteCharIndex, setDeathNoteCharIndex] = useState(0)
 const [showInterestArea, setShowInterestArea] = useState(false)
 const [showEsther, setShowEsther] = useState(false)
 const [showBugonia, setShowBugonia] = useState(false)
@@ -2583,6 +2585,64 @@ useEffect(() => {
   }
 }, [selectedStage, showTrex, trexPosition, pieces])
 
+const checkDeathNoteStroke = (stroke) => {
+  if (!stroke || stroke.length === 0) return false
+
+  const char = Array.from(deathNoteNames[0]?.name || '')[deathNoteCharIndex]
+  if (!char) return false
+
+  const targetCanvas = document.createElement('canvas')
+  const targetCtx = targetCanvas.getContext('2d')
+  targetCanvas.width = 400
+  targetCanvas.height = 600
+
+  targetCtx.font = '900 78px sans-serif'
+  targetCtx.textAlign = 'center'
+  targetCtx.textBaseline = 'middle'
+  targetCtx.strokeStyle = '#000'
+  targetCtx.lineWidth = 5
+  targetCtx.setLineDash([3, 8])
+  targetCtx.strokeText(char, 200, 85)
+
+  const traceCanvas = document.createElement('canvas')
+  const traceCtx = traceCanvas.getContext('2d')
+  traceCanvas.width = 400
+  traceCanvas.height = 600
+
+  traceCtx.strokeStyle = '#000'
+  traceCtx.lineWidth = 14
+  traceCtx.lineCap = 'round'
+  traceCtx.lineJoin = 'round'
+
+  stroke.forEach((line) => {
+    if (line.length < 2) return
+
+    traceCtx.beginPath()
+    traceCtx.moveTo(line[0].x, line[0].y)
+
+    line.slice(1).forEach((point) => {
+      traceCtx.lineTo(point.x, point.y)
+    })
+
+    traceCtx.stroke()
+  })
+
+  const target = targetCtx.getImageData(0, 0, 400, 600).data
+  const traced = traceCtx.getImageData(0, 0, 400, 600).data
+
+  let total = 0
+  let matched = 0
+
+  for (let i = 3; i < target.length; i += 4) {
+    if (target[i] > 0) {
+      total++
+      if (traced[i] > 0) matched++
+    }
+  }
+
+  return total > 0 && matched / total >= 0.65
+}
+
 const createDeathNoteLetters = () => {
   const rentalNames = [
   '白鯨',
@@ -2641,6 +2701,7 @@ setDeathNoteNames(
       }]
     : []
 )
+  setDeathNoteCharIndex(0)
   setDeathNoteTime(10)
 }
 
@@ -7964,9 +8025,22 @@ padding: '8px',
   viewBox="0 0 400 600"
   onPointerDown={() => {
   setIsDeathNoteDrawing(true)
+  clearTimeout(deathNoteStrokeTimerRef.current)
   setDeathNoteStroke((prev) => [...prev, []])
 }}
-onPointerUp={() => setIsDeathNoteDrawing(false)}
+onPointerUp={() => {
+  setIsDeathNoteDrawing(false)
+
+  clearTimeout(deathNoteStrokeTimerRef.current)
+
+  deathNoteStrokeTimerRef.current = setTimeout(() => {
+    if (checkDeathNoteStroke(deathNoteStroke)) {
+      setDeathNoteCharIndex((index) => index + 1)
+    }
+
+    setDeathNoteStroke([])
+  }, 1000)
+}}
 onPointerLeave={() => setIsDeathNoteDrawing(false)}
 
 onPointerMove={(event) => {
@@ -8003,21 +8077,24 @@ onPointerMove={(event) => {
     touchAction: 'none',
   }}
 >
+  {Array.from(deathNoteNames[0]?.name || '').map((char, index) => (
   <text
+    key={index}
     x="200"
-    y="300"
+    y={85 + index * 85}
     textAnchor="middle"
     dominantBaseline="middle"
-    fontSize="460"
+    fontSize="78"
     fontWeight="900"
-    fill="none"
-    stroke="#777"
+    fill={index < deathNoteCharIndex ? '#222' : 'none'}
+    stroke={index === deathNoteCharIndex ? '#777' : 'none'}
     strokeWidth="5"
     strokeDasharray="3 8"
     strokeLinecap="round"
   >
-    {Array.from(deathNoteNames[0]?.name || '')[0] || ''}
+    {char}
   </text>
+))}
   {deathNoteStroke.map((stroke, index) => (
   <polyline
     key={index}
