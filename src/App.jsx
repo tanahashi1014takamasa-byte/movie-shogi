@@ -8084,7 +8084,7 @@ onPointerMove={(event) => {
     y={85 + index * 85}
     textAnchor="middle"
     dominantBaseline="middle"
-    fontSize="78"
+    fontSize="160"
     fontWeight="900"
     fill={index < deathNoteCharIndex ? '#222' : 'none'}
     stroke={index === deathNoteCharIndex ? '#777' : 'none'}
