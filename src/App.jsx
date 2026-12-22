@@ -7969,7 +7969,7 @@ padding: '8px',
       justifyContent: 'center',
       alignItems: 'center',
       writingMode: 'vertical-rl',
-      fontSize: '30px',
+      fontSize: '80px',
       color: '#777',
       letterSpacing: '5px',
     }}
