@@ -7902,8 +7902,7 @@ if (index === 0) {
       boxShadow: '0 4px 0 #4b1d65, 0 5px 10px #000',
       cursor: 'pointer',
     }}
-  onClick={() => {
-  createDeathNoteLetters()
+ onClick={() => {
   setShowDeathNoteBoard(true)
 }}
   >
