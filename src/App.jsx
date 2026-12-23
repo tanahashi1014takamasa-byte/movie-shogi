@@ -6869,7 +6869,7 @@ return
     )
   )
 ) return
-
+if (selectedPiece?.name === 'デスノート') return
   if (
   legalMoves.some((move) => move.row === row && move.col === col)
 ) {
@@ -8014,6 +8014,7 @@ if (isLastChar) {
 
   setPieces(nextPieces)
   setShowDeathNoteBoard(false)
+  setDeathNoteLocked(true)
 } else {
   setDeathNoteCharIndex((index) => index + 1)
 }
@@ -8027,6 +8028,8 @@ updateGameState(
   playerHand,
   mistMoveCount
 )
+
+
 
     setDeathNoteStroke([])
   }, 1000)
