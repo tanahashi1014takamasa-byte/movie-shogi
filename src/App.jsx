@@ -6487,8 +6487,11 @@ selectedStage === 'ジョーズ' &&
   piece.name !== 'タイタニック' &&
   (piece.side ?? 'player') === playerSide
     ? 'sacrifice-target'
-    : squidBridgeSelectMode || legalMoves.some((move) =>
-  move.row === row && move.col === col
+ : squidBridgeSelectMode || (
+  selectedPiece?.name !== 'デスノート' &&
+  legalMoves.some((move) =>
+    move.row === row && move.col === col
+  )
 )
       ? 'legal-move'
       : ''
@@ -8014,7 +8017,7 @@ if (isLastChar) {
 
   setPieces(nextPieces)
   setShowDeathNoteBoard(false)
-  setDeathNoteLocked(true)
+  setDeathNoteLocked(false)
 } else {
   setDeathNoteCharIndex((index) => index + 1)
 }
