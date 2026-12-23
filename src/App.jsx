@@ -7991,22 +7991,42 @@ onPointerUp={() => {
   clearTimeout(deathNoteStrokeTimerRef.current)
 
   deathNoteStrokeTimerRef.current = setTimeout(() => {
-    if (checkDeathNoteStroke(deathNoteStroke)) {
-  setDeathNoteCharIndex((index) => index + 1)
-  setDeathNoteTime(10)
+const targetName = deathNoteNames[0]?.name || ''
+const isLastChar =
+  deathNoteCharIndex >= Array.from(targetName).length - 1
 
- const nextTurn =
+const nextTurn =
   playerSide === 'player' ? 'opponent' : 'player'
 
+let nextPieces = pieces
+
+if (isLastChar) {
+  nextPieces = pieces.filter((piece) => {
+    const pieceName =
+      (piece.name === 'CUBE' ? 'キューブ' : piece.name)
+        .replace(/・/g, '')
+
+    return !(
+      pieceName === targetName &&
+      (piece.side ?? 'player') !== playerSide
+    )
+  })
+
+  setPieces(nextPieces)
+  setShowDeathNoteBoard(false)
+} else {
+  setDeathNoteCharIndex((index) => index + 1)
+}
+
+setDeathNoteTime(10)
 setTurn(nextTurn)
 
 updateGameState(
-  pieces,
+  nextPieces,
   nextTurn,
   playerHand,
   mistMoveCount
 )
-}
 
     setDeathNoteStroke([])
   }, 1000)
