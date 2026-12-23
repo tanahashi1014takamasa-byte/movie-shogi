@@ -2588,59 +2588,14 @@ useEffect(() => {
 const checkDeathNoteStroke = (stroke) => {
   if (!stroke || stroke.length === 0) return false
 
-  const char = Array.from(deathNoteNames[0]?.name || '')[deathNoteCharIndex]
-  if (!char) return false
-
-  const targetCanvas = document.createElement('canvas')
-  const targetCtx = targetCanvas.getContext('2d')
-  targetCanvas.width = 400
-  targetCanvas.height = 600
-
-  targetCtx.font = '900 300px sans-serif'
-  targetCtx.textAlign = 'center'
-  targetCtx.textBaseline = 'middle'
-  targetCtx.strokeStyle = '#000'
-  targetCtx.lineWidth = 5
-  targetCtx.setLineDash([3, 8])
-  targetCtx.strokeText(char, 200, 300)
-
-  const traceCanvas = document.createElement('canvas')
-  const traceCtx = traceCanvas.getContext('2d')
-  traceCanvas.width = 400
-  traceCanvas.height = 600
-
-  traceCtx.strokeStyle = '#000'
-  traceCtx.lineWidth = 14
-  traceCtx.lineCap = 'round'
-  traceCtx.lineJoin = 'round'
-
-  stroke.forEach((line) => {
-    if (line.length < 2) return
-
-    traceCtx.beginPath()
-    traceCtx.moveTo(line[0].x, line[0].y)
-
-    line.slice(1).forEach((point) => {
-      traceCtx.lineTo(point.x, point.y)
-    })
-
-    traceCtx.stroke()
-  })
-
-  const target = targetCtx.getImageData(0, 0, 400, 600).data
-  const traced = traceCtx.getImageData(0, 0, 400, 600).data
-
-  let total = 0
-  let matched = 0
-
-  for (let i = 3; i < target.length; i += 4) {
-    if (target[i] > 0) {
-      total++
-      if (traced[i] > 0) matched++
-    }
-  }
-
-  return total > 0 && matched / total >= 0.65
+  return stroke.some((line) =>
+    line.some((point) =>
+      point.x >= 50 &&
+      point.x <= 350 &&
+      point.y >= 100 &&
+      point.y <= 500
+    )
+  )
 }
 
 const createDeathNoteLetters = () => {
