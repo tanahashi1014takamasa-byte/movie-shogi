@@ -6488,7 +6488,10 @@ selectedStage === 'ジョーズ' &&
   (piece.side ?? 'player') === playerSide
     ? 'sacrifice-target'
  : squidBridgeSelectMode || (
-  selectedPiece?.name !== 'デスノート' &&
+  (
+    selectedPiece?.name !== 'デスノート' ||
+    selectedPiece?.fromHand
+  ) &&
   legalMoves.some((move) =>
     move.row === row && move.col === col
   )
@@ -7994,6 +7997,10 @@ onPointerUp={() => {
   clearTimeout(deathNoteStrokeTimerRef.current)
 
   deathNoteStrokeTimerRef.current = setTimeout(() => {
+    if (!checkDeathNoteStroke(deathNoteStroke)) {
+  setDeathNoteStroke([])
+  return
+}
 const targetName = deathNoteNames[0]?.name || ''
 const isLastChar =
   deathNoteCharIndex >= Array.from(targetName).length - 1
