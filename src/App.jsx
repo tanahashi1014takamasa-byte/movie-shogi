@@ -8000,6 +8000,7 @@ onPointerUp={() => {
  if (!checkDeathNoteStroke(deathNoteStroke)) {
   setDeathNoteStroke([])
   setShowDeathNoteBoard(false)
+  setSelectedPiece(null)
   setDeathNoteTime(10)
 
   const nextTurn =
