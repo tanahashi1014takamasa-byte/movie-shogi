@@ -7997,8 +7997,21 @@ onPointerUp={() => {
   clearTimeout(deathNoteStrokeTimerRef.current)
 
   deathNoteStrokeTimerRef.current = setTimeout(() => {
-    if (!checkDeathNoteStroke(deathNoteStroke)) {
+ if (!checkDeathNoteStroke(deathNoteStroke)) {
   setDeathNoteStroke([])
+  setShowDeathNoteBoard(false)
+  setDeathNoteTime(10)
+
+  const nextTurn =
+    playerSide === 'player' ? 'opponent' : 'player'
+
+  setTurn(nextTurn)
+  updateGameState(
+    pieces,
+    nextTurn,
+    playerHand,
+    mistMoveCount
+  )
   return
 }
 const targetName = deathNoteNames[0]?.name || ''
