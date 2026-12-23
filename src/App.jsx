@@ -7995,15 +7995,17 @@ onPointerUp={() => {
   setDeathNoteCharIndex((index) => index + 1)
   setDeathNoteTime(10)
 
-  setTurn((currentTurn) => {
-    if (currentTurn === playerSide) {
-  return playerSide === 'player' ? 'opponent' : 'player'
-}
+ const nextTurn =
+  playerSide === 'player' ? 'opponent' : 'player'
 
-    return pieces.some((piece) => piece.name === 'ファニーゲーム')
-      ? 'funnyGame'
-      : 'player'
-  })
+setTurn(nextTurn)
+
+updateGameState(
+  pieces,
+  nextTurn,
+  playerHand,
+  mistMoveCount
+)
 }
 
     setDeathNoteStroke([])
