@@ -8102,6 +8102,7 @@ onPointerMove={(event) => {
     dominantBaseline="middle"
     fontSize="300"
     fontWeight="900"
+    fontFamily="Yuji Syuku, serif"
     fill="none"
     stroke="#777"
     strokeWidth="8"
