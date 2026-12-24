@@ -8116,7 +8116,7 @@ onPointerMove={(event) => {
     key={index}
     points={stroke.map((point) => `${point.x},${point.y}`).join(' ')}
     fill="none"
-    stroke="#d94bff"
+    stroke="#8b0000"
     strokeWidth="12"
     strokeLinecap="round"
     strokeLinejoin="round"
