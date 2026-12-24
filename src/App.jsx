@@ -8214,11 +8214,13 @@ height: '36px',
     justifyContent: 'center',
     alignItems: 'center',
     background: usedDeathNoteLetters.includes(letter.id) ? '#555' : '#f5f0df',
-    color: usedDeathNoteLetters.includes(letter.id) ? '#999' : '#111',
+    color: usedDeathNoteLetters.includes(letter.id) ? '#777' : '#8b0000',
+    fontFamily: '"Yuji Syuku", serif',
     border: '2px solid #8b45b5',
     borderRadius: '5px',
     fontSize: '24px',
     fontWeight: 'bold',
+    textShadow: '1px 1px 2px #3b0000, 0 0 4px #a00000',
   }}
 >
         {letter.char}
@@ -8228,7 +8230,9 @@ height: '36px',
 <div
   style={{
     width: '100%',
-    color: '#fff',
+    color: '#8b0000',
+fontFamily: '"Yuji Syuku", serif',
+textShadow: '1px 1px 2px #3b0000, 0 0 4px #a00000',
     fontSize: '24px',
     textAlign: 'center',
     marginTop: '20px',
